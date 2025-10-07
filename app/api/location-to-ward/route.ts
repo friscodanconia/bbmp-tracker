@@ -1,0 +1,129 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { db } from '@/lib/db';
+import { wards, workOrders } from '@/drizzle/schema';
+import { sql, eq, desc } from 'drizzle-orm';
+import { mapPlaceToWard } from '@/lib/ward-mapping';
+
+export async function POST(request: NextRequest) {
+  try {
+    const body = await request.json();
+    const { location, address } = body;
+
+    if (!location && !address) {
+      return NextResponse.json({ error: 'Location or address is required' }, { status: 400 });
+    }
+
+    console.log('Received request:', { location, address });
+    let wardResult = null;
+    let resolvedLocation = location;
+    let formattedAddress = address || '';
+
+    // If address is provided but no coordinates, use Google Places API to geocode
+    if (address && !resolvedLocation) {
+      const apiKey = process.env.GOOGLE_PLACES_API_KEY;
+      console.log('Google Places API Key available:', !!apiKey);
+      
+      if (apiKey) {
+        try {
+          const placesUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(address + ' Bangalore')}&key=${apiKey}`;
+          console.log('Geocoding address:', address);
+          const placesResponse = await fetch(placesUrl);
+          
+          if (placesResponse.ok) {
+            const placesData = await placesResponse.json();
+            console.log('Places API status:', placesData.status);
+            console.log('Places API results count:', placesData.results?.length || 0);
+            
+            if (placesData.status === 'OK' && placesData.results?.length > 0) {
+              const firstResult = placesData.results[0];
+              resolvedLocation = {
+                lat: firstResult.geometry?.location?.lat,
+                lng: firstResult.geometry?.location?.lng
+              };
+              formattedAddress = firstResult.formatted_address || address;
+              console.log('Geocoded to:', resolvedLocation);
+              console.log('Formatted address:', formattedAddress);
+            }
+          }
+        } catch (error) {
+          console.error('Google Places geocoding error:', error);
+        }
+      }
+    }
+
+    // If we have coordinates and address, use ward mapping
+    if (resolvedLocation && resolvedLocation.lat && resolvedLocation.lng) {
+      const placeResult = {
+        placeId: '',
+        name: address || '',
+        address: formattedAddress,
+        location: resolvedLocation,
+        types: [],
+        matchType: 'address',
+        matchValue: address || '',
+        source: 'user_input',
+        photos: []
+      };
+
+      console.log('Mapping place to ward with address:', formattedAddress);
+      const mappedPlace = await mapPlaceToWard(placeResult);
+      console.log('Mapped ward result:', {
+        wardUid: mappedPlace.wardUid,
+        wardNumberNew: mappedPlace.wardNumberNew,
+        wardMatch: mappedPlace.wardMatch
+      });
+      
+      if (mappedPlace.wardUid) {
+        wardResult = [{
+          wardUid: mappedPlace.wardUid,
+          wardNumberNew: mappedPlace.wardNumberNew!,
+          wardNameOfficial: mappedPlace.wardNameOfficial!,
+          zone: mappedPlace.zone || null,
+        }];
+      }
+    }
+
+    if (!wardResult || wardResult.length === 0) {
+      return NextResponse.json({ 
+        error: 'Could not determine ward for this location',
+        suggestions: [
+          'Try entering a more specific address',
+          'Include area name (e.g., "Koramangala", "Indiranagar")',
+          'Try entering just the area name'
+        ]
+      }, { status: 404 });
+    }
+
+    const ward = wardResult[0];
+
+    // Fetch work orders for this ward using Drizzle ORM
+    const wardWorkOrders = await db
+      .select()
+      .from(workOrders)
+      .where(eq(workOrders.wardUid, ward.wardUid))
+      .orderBy(desc(workOrders.workOrderDate))
+      .limit(20);
+
+    return NextResponse.json({
+      ward: {
+        wardUid: ward.wardUid,
+        wardNumberNew: ward.wardNumberNew,
+        wardNameOfficial: ward.wardNameOfficial,
+        zone: ward.zone,
+      },
+      workOrders: wardWorkOrders,
+      totalWorkOrders: wardWorkOrders.length,
+      message: `Found ${wardWorkOrders.length} work orders in ${ward.wardNameOfficial}`
+    });
+
+  } catch (error: any) {
+    console.error('Error in location-to-ward mapping:', error);
+    return NextResponse.json(
+      { 
+        error: 'Failed to map location to ward',
+        details: error.message || String(error)
+      },
+      { status: 500 }
+    );
+  }
+}

@@ -1,0 +1,345 @@
+'use client';
+
+import { useState } from 'react';
+import { useRouter } from 'next/navigation';
+
+interface WorkOrder {
+  workOrderId: string;
+  workOrderNumber: string;
+  description: string;
+  category: string;
+  sanctionedAmount: number;
+  workOrderDate: string;
+  contractorName?: string;
+  verificationStatus?: string;
+  locationLat?: number;
+  locationLng?: number;
+}
+
+interface LocationSearchResult {
+  ward: {
+    wardUid: string;
+    wardNumberNew: number;
+    wardNameOfficial: string;
+    zone: string;
+  };
+  workOrders: WorkOrder[];
+  totalWorkOrders: number;
+  message: string;
+}
+
+export function LocationSearch() {
+  const [address, setAddress] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [result, setResult] = useState<LocationSearchResult | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const router = useRouter();
+
+  const handleSearch = async () => {
+    if (!address.trim()) return;
+
+    setIsLoading(true);
+    setError(null);
+    setResult(null);
+
+    try {
+      const response = await fetch('/api/location-to-ward', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ address: address.trim() }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || 'Failed to find ward');
+      }
+
+      setResult(data);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'An error occurred');
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  };
+
+  const formatAmount = (amount: number) => {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
+
+  const formatDate = (dateString: string) => {
+    return new Date(dateString).toLocaleDateString('en-IN');
+  };
+
+  return (
+    <div className="max-w-5xl mx-auto">
+      {/* Search Input */}
+      <div className="bg-white rounded-2xl shadow-xl border border-gray-100 p-8 mb-8">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-gray-900 mb-3">
+            Find BBMP Work Orders Near You
+          </h2>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Enter your address, area name, or landmark to see BBMP work orders in your ward
+          </p>
+        </div>
+        
+        <div className="flex flex-col sm:flex-row gap-3 max-w-3xl mx-auto">
+          <div className="relative flex-1">
+            <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+              <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <input
+              type="text"
+              value={address}
+              onChange={(e) => setAddress(e.target.value)}
+              onKeyPress={handleKeyPress}
+              placeholder="e.g., Koramangala, Indiranagar, 560034, Mantri Classic..."
+              className="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+              disabled={isLoading}
+            />
+          </div>
+          <button
+            onClick={handleSearch}
+            disabled={isLoading || !address.trim()}
+            className="px-8 py-4 bg-blue-600 text-white font-semibold text-lg rounded-xl hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl active:scale-95"
+          >
+            {isLoading ? (
+              <span className="flex items-center gap-2">
+                <svg className="animate-spin h-5 w-5" fill="none" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                Searching...
+              </span>
+            ) : 'Search'}
+          </button>
+        </div>
+
+        {/* Quick suggestions */}
+        <div className="mt-8 pt-6 border-t border-gray-100">
+          <p className="text-sm font-medium text-gray-700 mb-4 text-center">Popular Searches</p>
+          <div className="flex flex-wrap justify-center gap-2">
+            {['Koramangala', 'Indiranagar', 'HSR Layout', 'Jayanagar', 'Mantri Classic', 'Apollo Hospital', '560034', 'Brigade Road'].map((item) => (
+              <button
+                key={item}
+                onClick={() => setAddress(item)}
+                className="px-4 py-2 text-sm bg-gradient-to-r from-gray-50 to-gray-100 hover:from-blue-50 hover:to-blue-100 text-gray-700 hover:text-blue-700 rounded-full transition-all border border-gray-200 hover:border-blue-300 font-medium"
+              >
+                {item}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* Error Display */}
+        {error && (
+          <div className="mt-6 p-4 bg-red-50 border-l-4 border-red-500 rounded-r-lg">
+            <div className="flex items-start gap-3">
+              <svg className="w-5 h-5 text-red-500 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <div>
+                <p className="text-red-800 font-semibold">Unable to find location</p>
+                <p className="text-red-600 text-sm mt-1">
+                  {error}. Try a more specific address or area name.
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+
+      {/* Results */}
+      {result && (
+        <div className="space-y-6">
+          {/* Ward Info Header */}
+          <div className="bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl shadow-lg border border-blue-200 p-6">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <div className="flex items-center gap-2 mb-2">
+                  <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+                  </svg>
+                  <h3 className="text-2xl font-bold text-gray-900">
+                    BBMP Work Orders near {address}
+                  </h3>
+                </div>
+                <div className="flex flex-wrap items-center gap-3 text-sm">
+                  <span className="inline-flex items-center px-3 py-1 rounded-full bg-blue-100 text-blue-800 font-semibold">
+                    Ward {result.ward.wardNumberNew} - {result.ward.wardNameOfficial}
+                  </span>
+                  {result.ward.zone && (
+                    <span className="text-gray-600">Zone: {result.ward.zone}</span>
+                  )}
+                </div>
+              </div>
+            </div>
+            
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 pt-4 border-t border-blue-200">
+              <div className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+                <p className="text-sm font-medium text-gray-700">
+                  {result.totalWorkOrders} work orders (most recent first)
+                </p>
+              </div>
+              <span className="hidden sm:inline text-gray-400">•</span>
+              <div className="flex items-center gap-2">
+                <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <p className="text-sm text-gray-600">
+                  Data last updated: March 2024
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Work Orders List */}
+          {result.workOrders.length > 0 ? (
+            <div className="space-y-4">
+              {result.workOrders.map((workOrder) => (
+                <div
+                  key={workOrder.workOrderId}
+                  className="group bg-white border border-gray-200 rounded-xl p-6 hover:shadow-xl hover:border-blue-300 transition-all cursor-pointer"
+                  onClick={() => router.push(`/work-order/${workOrder.workOrderId}`)}
+                >
+                  <div className="flex justify-between items-start mb-4">
+                    <h5 className="flex-1 font-semibold text-lg text-gray-900 group-hover:text-blue-600 transition-colors pr-4">
+                      {workOrder.description}
+                    </h5>
+                    <span className={`flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold ${
+                      workOrder.verificationStatus === 'Verified' 
+                        ? 'bg-green-100 text-green-800 border border-green-200'
+                        : workOrder.verificationStatus === 'Partially_Verified'
+                        ? 'bg-yellow-100 text-yellow-800 border border-yellow-200'
+                        : 'bg-gray-100 text-gray-800 border border-gray-200'
+                    }`}>
+                      {workOrder.verificationStatus?.replace(/_/g, ' ') || 'Unverified'}
+                    </span>
+                  </div>
+                  
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+                    <div className="flex items-center gap-2">
+                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
+                      </svg>
+                      <div>
+                        <p className="text-xs text-gray-500">Category</p>
+                        <p className="text-sm font-medium text-gray-900">{workOrder.category}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                      </svg>
+                      <div>
+                        <p className="text-xs text-gray-500">Amount</p>
+                        <p className="text-sm font-semibold text-gray-900">{formatAmount(workOrder.sanctionedAmount)}</p>
+                      </div>
+                    </div>
+                    <div className="flex items-center gap-2">
+                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                      </svg>
+                      <div>
+                        <p className="text-xs text-gray-500">Date</p>
+                        <p className="text-sm font-medium text-gray-900">{formatDate(workOrder.workOrderDate)}</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  {workOrder.contractorName && (
+                    <div className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 rounded-lg p-3">
+                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                      </svg>
+                      <div>
+                        <span className="font-medium">Contractor:</span> {workOrder.contractorName}
+                      </div>
+                    </div>
+                  )}
+                  
+                  <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
+                    <span className="text-sm text-gray-500">Click to view full details</span>
+                    <svg className="w-5 h-5 text-blue-600 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+                    </svg>
+                  </div>
+                </div>
+              ))}
+              
+              <div className="mt-8 text-center">
+                <button
+                  onClick={() => router.push(`/ward/${result.ward.wardUid}`)}
+                  className="inline-flex items-center gap-2 px-8 py-4 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold rounded-xl hover:from-blue-700 hover:to-indigo-700 transition-all shadow-lg hover:shadow-xl"
+                >
+                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
+                  </svg>
+                  View All Work Orders in Ward {result.ward.wardNumberNew}
+                </button>
+              </div>
+            </div>
+          ) : (
+            <div className="bg-white rounded-xl border-2 border-dashed border-gray-300 p-12 text-center">
+              <svg className="mx-auto h-12 w-12 text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">No Work Orders Found</h3>
+              <p className="text-gray-600">This ward currently has no recorded work orders in our database.</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Example Searches */}
+      {!result && !error && (
+        <div className="bg-gray-50 rounded-lg p-6">
+          <h4 className="text-lg font-semibold text-gray-900 mb-4">
+            Try searching for:
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <h5 className="font-medium text-gray-700 mb-2">Area Names</h5>
+              <ul className="space-y-1 text-sm text-gray-600">
+                <li>• Koramangala</li>
+                <li>• Indiranagar</li>
+                <li>• HSR Layout</li>
+                <li>• Jayanagar</li>
+                <li>• Malleshwaram</li>
+              </ul>
+            </div>
+            <div>
+              <h5 className="font-medium text-gray-700 mb-2">Addresses & Landmarks</h5>
+              <ul className="space-y-1 text-sm text-gray-600">
+                <li>• Mantri Classic</li>
+                <li>• Apollo Hospital</li>
+                <li>• 560034 (PIN code)</li>
+                <li>• Brigade Road</li>
+                <li>• MG Road</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

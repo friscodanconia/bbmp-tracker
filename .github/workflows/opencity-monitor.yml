@@ -1,0 +1,234 @@
+name: OpenCity Data Monitor
+
+on:
+  schedule:
+    # Run every Sunday at 9:00 AM IST (3:30 AM UTC)
+    - cron: '30 3 * * 0'
+  workflow_dispatch: # Allow manual trigger
+
+jobs:
+  check-for-new-data:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: |
+          pip install requests beautifulsoup4 python-dateutil
+
+      - name: Check OpenCity for new datasets
+        id: check_data
+        run: |
+          python3 << 'EOF'
+          import requests
+          import json
+          import os
+          from datetime import datetime
+          from pathlib import Path
+
+          # OpenCity API endpoint for BBMP datasets
+          OPENCITY_API = "https://data.opencity.in/api/3/action/package_search"
+          
+          print("🔍 Checking OpenCity for BBMP work order datasets...")
+          
+          # Search for BBMP work orders
+          params = {
+              "q": "bbmp work orders",
+              "rows": 20,
+              "sort": "metadata_modified desc"
+          }
+          
+          try:
+              response = requests.get(OPENCITY_API, params=params, timeout=30)
+              response.raise_for_status()
+              data = response.json()
+              
+              if not data.get('success'):
+                  print("❌ OpenCity API returned unsuccessful response")
+                  exit(1)
+              
+              datasets = data.get('result', {}).get('results', [])
+              print(f"✅ Found {len(datasets)} BBMP datasets on OpenCity")
+              
+              # Load known datasets (stored in repo)
+              known_datasets_file = Path('data/known_opencity_datasets.json')
+              known_datasets = {}
+              
+              if known_datasets_file.exists():
+                  with open(known_datasets_file, 'r') as f:
+                      known_datasets = json.load(f)
+              
+              # Check for new datasets
+              new_datasets = []
+              updated_datasets = []
+              
+              for dataset in datasets:
+                  dataset_id = dataset.get('id')
+                  dataset_name = dataset.get('title', 'Unknown')
+                  last_modified = dataset.get('metadata_modified', '')
+                  
+                  # Check if we have CSV resources
+                  resources = dataset.get('resources', [])
+                  csv_resources = [r for r in resources if r.get('format', '').upper() == 'CSV']
+                  
+                  if not csv_resources:
+                      continue
+                  
+                  # Check if this is new or updated
+                  if dataset_id not in known_datasets:
+                      new_datasets.append({
+                          'id': dataset_id,
+                          'name': dataset_name,
+                          'modified': last_modified,
+                          'url': f"https://data.opencity.in/dataset/{dataset.get('name', '')}",
+                          'csv_count': len(csv_resources)
+                      })
+                  elif known_datasets[dataset_id]['modified'] != last_modified:
+                      updated_datasets.append({
+                          'id': dataset_id,
+                          'name': dataset_name,
+                          'modified': last_modified,
+                          'url': f"https://data.opencity.in/dataset/{dataset.get('name', '')}",
+                          'csv_count': len(csv_resources)
+                      })
+              
+              # Update known datasets
+              for dataset in datasets:
+                  dataset_id = dataset.get('id')
+                  known_datasets[dataset_id] = {
+                      'name': dataset.get('title'),
+                      'modified': dataset.get('metadata_modified')
+                  }
+              
+              # Save updated known datasets
+              known_datasets_file.parent.mkdir(parents=True, exist_ok=True)
+              with open(known_datasets_file, 'w') as f:
+                  json.dump(known_datasets, f, indent=2)
+              
+              # Output results
+              print(f"\n📊 Summary:")
+              print(f"  • New datasets: {len(new_datasets)}")
+              print(f"  • Updated datasets: {len(updated_datasets)}")
+              
+              # Set outputs for next steps
+              if new_datasets or updated_datasets:
+                  print("\n🎉 NEW DATA AVAILABLE!")
+                  
+                  # Save details to file for notification
+                  notification_data = {
+                      'check_date': datetime.now().isoformat(),
+                      'new_datasets': new_datasets,
+                      'updated_datasets': updated_datasets
+                  }
+                  
+                  with open('/tmp/opencity_changes.json', 'w') as f:
+                      json.dump(notification_data, f, indent=2)
+                  
+                  # Set GitHub Actions output
+                  with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                      f.write(f"new_data_found=true\n")
+                      f.write(f"new_count={len(new_datasets)}\n")
+                      f.write(f"updated_count={len(updated_datasets)}\n")
+                  
+                  # Print details
+                  if new_datasets:
+                      print("\n📦 New Datasets:")
+                      for ds in new_datasets:
+                          print(f"  • {ds['name']}")
+                          print(f"    URL: {ds['url']}")
+                          print(f"    CSV files: {ds['csv_count']}")
+                  
+                  if updated_datasets:
+                      print("\n🔄 Updated Datasets:")
+                      for ds in updated_datasets:
+                          print(f"  • {ds['name']}")
+                          print(f"    URL: {ds['url']}")
+              else:
+                  print("\n✅ No new data found. All datasets are up to date.")
+                  with open(os.environ['GITHUB_OUTPUT'], 'a') as f:
+                      f.write(f"new_data_found=false\n")
+              
+          except requests.exceptions.RequestException as e:
+              print(f"❌ Error fetching data from OpenCity: {e}")
+              exit(1)
+          except Exception as e:
+              print(f"❌ Unexpected error: {e}")
+              exit(1)
+          EOF
+
+      - name: Commit updated dataset tracking
+        if: steps.check_data.outputs.new_data_found == 'true'
+        run: |
+          git config user.name "OpenCity Monitor Bot"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/known_opencity_datasets.json
+          git commit -m "🤖 Update OpenCity dataset tracking [skip ci]" || echo "No changes to commit"
+          git push || echo "Nothing to push"
+
+      - name: Create Issue for New Data
+        if: steps.check_data.outputs.new_data_found == 'true'
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const data = JSON.parse(fs.readFileSync('/tmp/opencity_changes.json', 'utf8'));
+            
+            let body = `## 🚨 New BBMP Data Available on OpenCity!\n\n`;
+            body += `**Check Date:** ${data.check_date}\n\n`;
+            
+            if (data.new_datasets.length > 0) {
+              body += `### 📦 New Datasets (${data.new_datasets.length})\n\n`;
+              for (const ds of data.new_datasets) {
+                body += `- **${ds.name}**\n`;
+                body += `  - URL: ${ds.url}\n`;
+                body += `  - CSV files: ${ds.csv_count}\n`;
+                body += `  - Last modified: ${ds.modified}\n\n`;
+              }
+            }
+            
+            if (data.updated_datasets.length > 0) {
+              body += `### 🔄 Updated Datasets (${data.updated_datasets.length})\n\n`;
+              for (const ds of data.updated_datasets) {
+                body += `- **${ds.name}**\n`;
+                body += `  - URL: ${ds.url}\n`;
+                body += `  - CSV files: ${ds.csv_count}\n`;
+                body += `  - Last modified: ${ds.modified}\n\n`;
+              }
+            }
+            
+            body += `\n### ⚡ Next Steps\n\n`;
+            body += `1. Download the new CSV files\n`;
+            body += `2. Run ETL pipeline: \`python scripts/load_to_db.py\`\n`;
+            body += `3. Update UI data freshness indicator\n`;
+            body += `4. Close this issue when complete\n`;
+            
+            await github.rest.issues.create({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              title: `🔔 New BBMP Data Available (${data.new_datasets.length} new, ${data.updated_datasets.length} updated)`,
+              body: body,
+              labels: ['data-update', 'automated']
+            });
+
+      - name: Send Summary
+        if: always()
+        run: |
+          echo "## OpenCity Monitor Summary" >> $GITHUB_STEP_SUMMARY
+          echo "" >> $GITHUB_STEP_SUMMARY
+          if [ "${{ steps.check_data.outputs.new_data_found }}" == "true" ]; then
+            echo "✅ **New data found!**" >> $GITHUB_STEP_SUMMARY
+            echo "- New datasets: ${{ steps.check_data.outputs.new_count }}" >> $GITHUB_STEP_SUMMARY
+            echo "- Updated datasets: ${{ steps.check_data.outputs.updated_count }}" >> $GITHUB_STEP_SUMMARY
+            echo "" >> $GITHUB_STEP_SUMMARY
+            echo "📋 An issue has been created with details." >> $GITHUB_STEP_SUMMARY
+          else
+            echo "✅ No new data found. All datasets are up to date." >> $GITHUB_STEP_SUMMARY
+          fi
+
