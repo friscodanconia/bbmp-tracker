@@ -8,35 +8,35 @@
 
 API keys and credentials were accidentally committed to public GitHub repository in file `.env 2.template`.
 
-## Exposed Credentials
+## Exposed Credentials (Redacted)
 
 ### 1. Database (Supabase PostgreSQL)
 - **Service**: Supabase
-- **URL**: `postgresql://postgres.rxlsobbjaicryxxlcytc:PhoebeZeus0404%40@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres`
+- **URL**: `[REDACTED_POSTGRES_URL]`
 - **Action**: Reset database password immediately
 - **Dashboard**: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/database
 
 ### 2. Redis (Upstash)
 - **Service**: Upstash Redis
-- **URL**: Contains password
+- **URL**: `[REDACTED_REDIS_URL]`
 - **Action**: Reset Redis password
 - **Dashboard**: https://console.upstash.com/
 
 ### 3. Supabase Keys
-- **Service Role Key**: Exposed (full admin access)
-- **Anon Key**: Exposed (public read access)
+- **Service Role Key**: `[REDACTED]` (full admin access)
+- **Anon Key**: `[REDACTED]` (public read access)
 - **Action**: Reset both keys in Supabase dashboard
 - **Dashboard**: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/api
 
 ### 4. Mapbox Token
-- **Token**: `pk.eyJ1IjoiZnJpc2NvZGFuY29uaWEiLCJhIjoiY21nZW5mYzVnMXNxODJsczdic2MyMWxuaSJ9.YVYqVEDYqLwgwT9LMCgWxg`
+- **Token**: `[REDACTED_MAPBOX_TOKEN]`
 - **Action**: Delete and create new token
 - **Dashboard**: https://account.mapbox.com/access-tokens/
 
 ### 5. Google Cloud API Keys
-- **Geocoding**: `AIzaSyA_ME_MIcoFKR66yfD464scrzFkLTZKpyQ`
-- **Street View**: `AIzaSyBA46evMTpovITeTADpZWZrceG-ZW8seRE`
-- **Places API**: `AIzaSyBxDZCOw7_v41uw-S04Q9z166aMGxVLDzs`
+- **Geocoding**: `[REDACTED_GOOGLE_KEY]`
+- **Street View**: `[REDACTED_GOOGLE_KEY]`
+- **Places API**: `[REDACTED_GOOGLE_KEY]`
 - **Action**: Delete all three keys and create new restricted keys
 - **Dashboard**: https://console.cloud.google.com/apis/credentials
 
@@ -46,10 +46,7 @@ API keys and credentials were accidentally committed to public GitHub repository
 
 1. **Google Cloud Console**:
    - Go to: https://console.cloud.google.com/apis/credentials
-   - Delete these keys:
-     - `AIzaSyA_ME_MIcoFKR66yfD464scrzFkLTZKpyQ`
-     - `AIzaSyBA46evMTpovITeTADpZWZrceG-ZW8seRE`
-     - `AIzaSyBxDZCOw7_v41uw-S04Q9z166aMGxVLDzs`
+   - Delete exposed keys (Geocoding, Street View, Places)
    - Create new keys with HTTP referrer restrictions (localhost + your domain only)
    - Update `.env.local` with new keys
 
@@ -57,7 +54,7 @@ API keys and credentials were accidentally committed to public GitHub repository
    - Go to: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/database
    - Reset database password
    - Go to: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/api
-   - Reset service role key (click "Reset" button)
+   - Reset service role key (click "Reset") and anon key
    - Update `.env.local` with new values
 
 3. **Upstash Redis**:
@@ -67,17 +64,12 @@ API keys and credentials were accidentally committed to public GitHub repository
 
 4. **Mapbox**:
    - Go to: https://account.mapbox.com/access-tokens/
-   - Delete token: `pk.eyJ1IjoiZnJpc2NvZGFuY29uaWEiLCJhIjoiY21nZW5mYzVnMXNxODJsczdic2MyMWxuaSJ9.YVYqVEDYqLwgwT9LMCgWxg`
-   - Create new token with URL restrictions
+   - Delete exposed token and create a new one with URL restrictions
    - Update `.env.local` with new token
 
 ### Step 2: Remove from Git History (CRITICAL)
 
-The keys are in git history and must be completely removed:
-
-```bash
-# This will be done by the assistant
-```
+The keys are in git history and must be completely removed (see commands below).
 
 ### Step 3: Update .gitignore
 
@@ -143,7 +135,7 @@ Monitor for unexpected charges:
 1. Template files should NEVER contain real values
 2. Always review files before committing
 3. Use git hooks to prevent credential commits
-4. Keep `.env.local` in `.gitignore` (it is, but we committed wrong file)
+4. Keep `.env.local` in `.gitignore` (we committed the wrong file)
 
 ---
 
