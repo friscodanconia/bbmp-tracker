@@ -46,10 +46,7 @@ export async function GET(request: NextRequest) {
           'sublocality',
           'neighborhood',
           'premise',
-          'street_address',
-          'route',
-          'intersection',
-          'political'
+          'street_address'
         ],
         includedRegionCodes: ['IN'],
       })
