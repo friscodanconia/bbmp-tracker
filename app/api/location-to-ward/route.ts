@@ -25,22 +25,44 @@ export async function POST(request: NextRequest) {
       
       if (apiKey) {
         try {
-          const placesUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(address + ' Bangalore')}&key=${apiKey}`;
+          // Use Google Places API (New) - Text Search
+          const placesUrl = 'https://places.googleapis.com/v1/places:searchText';
           console.log('Geocoding address:', address);
-          const placesResponse = await fetch(placesUrl);
+          
+          const placesResponse = await fetch(placesUrl, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'X-Goog-Api-Key': apiKey,
+              'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.location'
+            },
+            body: JSON.stringify({
+              textQuery: `${address} Bangalore`,
+              languageCode: 'en',
+              maxResultCount: 1,
+              locationBias: {
+                circle: {
+                  center: {
+                    latitude: 12.9716,
+                    longitude: 77.5946
+                  },
+                  radius: 50000.0 // 50km radius around Bangalore
+                }
+              }
+            })
+          });
           
           if (placesResponse.ok) {
             const placesData = await placesResponse.json();
-            console.log('Places API status:', placesData.status);
-            console.log('Places API results count:', placesData.results?.length || 0);
+            console.log('Places API (New) results count:', placesData.places?.length || 0);
             
-            if (placesData.status === 'OK' && placesData.results?.length > 0) {
-              const firstResult = placesData.results[0];
+            if (placesData.places?.length > 0) {
+              const firstResult = placesData.places[0];
               resolvedLocation = {
-                lat: firstResult.geometry?.location?.lat,
-                lng: firstResult.geometry?.location?.lng
+                lat: firstResult.location?.latitude,
+                lng: firstResult.location?.longitude
               };
-              formattedAddress = firstResult.formatted_address || address;
+              formattedAddress = firstResult.formattedAddress || address;
               console.log('Geocoded to:', resolvedLocation);
               console.log('Formatted address:', formattedAddress);
             }

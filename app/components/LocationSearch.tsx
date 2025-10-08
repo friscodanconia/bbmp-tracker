@@ -222,9 +222,23 @@ export function LocationSearch() {
                   onClick={() => router.push(`/work-order/${workOrder.workOrderId}`)}
                 >
                   <div className="flex justify-between items-start mb-4">
-                    <h5 className="flex-1 font-semibold text-lg text-gray-900 group-hover:text-blue-600 transition-colors pr-4">
-                      {workOrder.description}
-                    </h5>
+                    <div className="flex-1 pr-4">
+                      <div className="flex items-center gap-2 mb-2">
+                        <span className="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">
+                          #{workOrder.workOrderNumber}
+                        </span>
+                        <span className="text-xs text-gray-500">
+                          {new Date(workOrder.workOrderDate).toLocaleDateString('en-IN', { 
+                            year: 'numeric', 
+                            month: 'short', 
+                            day: 'numeric' 
+                          })}
+                        </span>
+                      </div>
+                      <h5 className="font-semibold text-lg text-gray-900 group-hover:text-blue-600 transition-colors">
+                        {workOrder.description.replace(/<[^>]*>/g, '').split('</a>').pop()?.trim() || workOrder.description}
+                      </h5>
+                    </div>
                     <span className={`flex-shrink-0 px-3 py-1 rounded-full text-xs font-semibold ${
                       workOrder.verificationStatus === 'Verified' 
                         ? 'bg-green-100 text-green-800 border border-green-200'
@@ -257,25 +271,14 @@ export function LocationSearch() {
                     </div>
                     <div className="flex items-center gap-2">
                       <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                      </svg>
-                      <div>
-                        <p className="text-xs text-gray-500">Date</p>
-                        <p className="text-sm font-medium text-gray-900">{formatDate(workOrder.workOrderDate)}</p>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  {workOrder.contractorName && (
-                    <div className="flex items-center gap-2 text-sm text-gray-600 bg-gray-50 rounded-lg p-3">
-                      <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
                       </svg>
                       <div>
-                        <span className="font-medium">Contractor:</span> {workOrder.contractorName}
+                        <p className="text-xs text-gray-500">Contractor</p>
+                        <p className="text-sm font-medium text-gray-900">{workOrder.contractorName || 'N/A'}</p>
                       </div>
                     </div>
-                  )}
+                  </div>
                   
                   <div className="mt-4 pt-4 border-t border-gray-100 flex items-center justify-between">
                     <span className="text-sm text-gray-500">Click to view full details</span>
