@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { db } from '@/lib/db';
-import { wards, workOrders } from '@/drizzle/schema';
+import { wards, workOrders, contractors } from '@/drizzle/schema';
 import { sql, eq, desc } from 'drizzle-orm';
 import { mapPlaceToWard } from '@/lib/ward-mapping';
 
@@ -118,13 +118,26 @@ export async function POST(request: NextRequest) {
 
     const ward = wardResult[0];
 
-    // Fetch work orders for this ward using Drizzle ORM
-    const wardWorkOrders = await db
-      .select()
+    // Fetch work orders for this ward with contractor info
+    const results = await db
+      .select({
+        workOrder: workOrders,
+        contractor: {
+          id: contractors.contractorId,
+          name: contractors.canonicalName,
+        },
+      })
       .from(workOrders)
+      .leftJoin(contractors, eq(workOrders.contractorId, contractors.contractorId))
       .where(eq(workOrders.wardUid, ward.wardUid))
       .orderBy(desc(workOrders.workOrderDate))
       .limit(20);
+
+    const wardWorkOrders = results.map(r => ({
+      ...r.workOrder,
+      contractor: r.contractor,
+      contractorName: r.contractor?.name || null,
+    }));
 
     return NextResponse.json({
       ward: {

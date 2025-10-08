@@ -127,6 +127,7 @@ export async function GET(
       items: results.map(r => ({
         ...r.workOrder,
         contractor: r.contractor,
+        contractorName: r.contractor?.name || null,
       })),
       pagination: {
         page,
