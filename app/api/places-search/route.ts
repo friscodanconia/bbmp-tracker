@@ -15,40 +15,60 @@ export async function GET(request: NextRequest) {
       return NextResponse.json({ error: 'Google Places API key not configured' }, { status: 500 });
     }
 
-    // Google Places Text Search API
-    const placesUrl = `https://maps.googleapis.com/maps/api/place/textsearch/json?query=${encodeURIComponent(query)} ${location}&key=${apiKey}`;
+    // Google Places API (New) - Text Search
+    const placesUrl = 'https://places.googleapis.com/v1/places:searchText';
     
-    const response = await fetch(placesUrl);
+    const response = await fetch(placesUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'X-Goog-Api-Key': apiKey,
+        'X-Goog-FieldMask': 'places.id,places.displayName,places.formattedAddress,places.location,places.types,places.rating,places.priceLevel,places.photos'
+      },
+      body: JSON.stringify({
+        textQuery: `${query} ${location}`,
+        languageCode: 'en',
+        maxResultCount: 10,
+        locationBias: {
+          circle: {
+            center: {
+              latitude: 12.9716,
+              longitude: 77.5946
+            },
+            radius: 50000.0 // 50km radius around Bangalore
+          }
+        }
+      })
+    });
+
     if (!response.ok) {
+      const errorText = await response.text();
+      console.error('Google Places API error:', response.status, errorText);
       throw new Error(`Google Places API error: ${response.status}`);
     }
 
     const data = await response.json();
     
-    if (data.status !== 'OK' && data.status !== 'ZERO_RESULTS') {
-      throw new Error(`Google Places API error: ${data.status}`);
-    }
-
-    // Transform Google Places results to our format
-    const results = data.results?.map((place: any) => ({
-      placeId: place.place_id,
-      name: place.name,
-      address: place.formatted_address,
+    // Transform Google Places (New API) results to our format
+    const results = data.places?.map((place: any) => ({
+      placeId: place.id,
+      name: place.displayName?.text || place.displayName,
+      address: place.formattedAddress,
       location: {
-        lat: place.geometry?.location?.lat,
-        lng: place.geometry?.location?.lng,
+        lat: place.location?.latitude,
+        lng: place.location?.longitude,
       },
       types: place.types || [],
       rating: place.rating,
-      priceLevel: place.price_level,
-      photos: place.photos?.map((photo: any) => ({
-        photoReference: photo.photo_reference,
-        height: photo.height,
-        width: photo.width,
+      priceLevel: place.priceLevel,
+      photos: place.photos?.slice(0, 3).map((photo: any) => ({
+        photoReference: photo.name,
+        height: photo.heightPx,
+        width: photo.widthPx,
       })) || [],
       matchType: 'google_places',
       matchValue: query,
-      source: 'Google Places API',
+      source: 'Google Places API (New)',
     })) || [];
 
     return NextResponse.json({
@@ -56,7 +76,7 @@ export async function GET(request: NextRequest) {
       location,
       results,
       count: results.length,
-      source: 'Google Places API',
+      source: 'Google Places API (New)',
     });
 
   } catch (error) {
