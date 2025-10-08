@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface WorkOrder {
@@ -28,12 +28,75 @@ interface LocationSearchResult {
   message: string;
 }
 
+interface AutocompletePrediction {
+  placeId: string;
+  description: string;
+  mainText: string;
+  secondaryText: string;
+  types: string[];
+}
+
 export function LocationSearch() {
   const [address, setAddress] = useState('');
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState<LocationSearchResult | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [predictions, setPredictions] = useState<AutocompletePrediction[]>([]);
+  const [showAutocomplete, setShowAutocomplete] = useState(false);
+  const [isLoadingPredictions, setIsLoadingPredictions] = useState(false);
+  const autocompleteRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
+
+  // Fetch autocomplete predictions with debouncing
+  useEffect(() => {
+    if (address.length < 3) {
+      setPredictions([]);
+      setShowAutocomplete(false);
+      return;
+    }
+
+    setIsLoadingPredictions(true);
+    const timer = setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `/api/places-autocomplete?input=${encodeURIComponent(address)}`
+        );
+        const data = await response.json();
+        if (data.predictions) {
+          setPredictions(data.predictions);
+          setShowAutocomplete(true);
+        }
+      } catch (error) {
+        console.error('Autocomplete error:', error);
+        setPredictions([]);
+      } finally {
+        setIsLoadingPredictions(false);
+      }
+    }, 300); // 300ms debounce
+
+    return () => clearTimeout(timer);
+  }, [address]);
+
+  // Close autocomplete when clicking outside
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (autocompleteRef.current && !autocompleteRef.current.contains(event.target as Node)) {
+        setShowAutocomplete(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    return () => document.removeEventListener('mousedown', handleClickOutside);
+  }, []);
+
+  const handlePredictionSelect = (prediction: AutocompletePrediction) => {
+    setAddress(prediction.description);
+    setShowAutocomplete(false);
+    // Auto-trigger search after selection
+    setTimeout(() => {
+      handleSearch();
+    }, 100);
+  };
 
   const handleSearch = async () => {
     if (!address.trim()) return;
@@ -41,6 +104,7 @@ export function LocationSearch() {
     setIsLoading(true);
     setError(null);
     setResult(null);
+    setShowAutocomplete(false); // Close autocomplete when searching
 
     try {
       const response = await fetch('/api/location-to-ward', {
@@ -97,7 +161,7 @@ export function LocationSearch() {
         </div>
         
         <div className="flex flex-col sm:flex-row gap-3 max-w-3xl mx-auto">
-          <div className="relative flex-1">
+          <div className="relative flex-1" ref={autocompleteRef}>
             <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
               <svg className="h-5 w-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -109,10 +173,53 @@ export function LocationSearch() {
               value={address}
               onChange={(e) => setAddress(e.target.value)}
               onKeyPress={handleKeyPress}
+              onFocus={() => address.length >= 3 && predictions.length > 0 && setShowAutocomplete(true)}
               placeholder="e.g., Koramangala, Indiranagar, 560034, Mantri Classic..."
               className="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
               disabled={isLoading}
+              autoComplete="off"
             />
+            
+            {/* Autocomplete Dropdown */}
+            {showAutocomplete && predictions.length > 0 && (
+              <div className="absolute z-50 w-full mt-2 bg-white rounded-xl shadow-2xl border border-gray-200 max-h-96 overflow-y-auto">
+                {isLoadingPredictions && (
+                  <div className="px-4 py-3 text-sm text-gray-500 flex items-center gap-2">
+                    <svg className="animate-spin h-4 w-4" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Loading suggestions...
+                  </div>
+                )}
+                {predictions.map((prediction, index) => (
+                  <button
+                    key={prediction.placeId || index}
+                    onClick={() => handlePredictionSelect(prediction)}
+                    className="w-full px-4 py-3 text-left hover:bg-blue-50 transition-colors border-b border-gray-100 last:border-0 flex items-start gap-3 group"
+                  >
+                    <svg className="w-5 h-5 text-gray-400 group-hover:text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <div className="flex-1 min-w-0">
+                      <div className="font-medium text-gray-900 group-hover:text-blue-600 truncate">
+                        {prediction.mainText}
+                      </div>
+                      {prediction.secondaryText && (
+                        <div className="text-sm text-gray-500 truncate">
+                          {prediction.secondaryText}
+                        </div>
+                      )}
+                    </div>
+                  </button>
+                ))}
+                <div className="px-4 py-2 bg-gray-50 border-t border-gray-200 text-xs text-gray-500 flex items-center gap-1">
+                  <span>Powered by</span>
+                  <span className="font-semibold">Google</span>
+                </div>
+              </div>
+            )}
           </div>
           <button
             onClick={handleSearch}
