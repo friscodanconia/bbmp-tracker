@@ -14,7 +14,7 @@ API keys and credentials were accidentally committed to public GitHub repository
 - **Service**: Supabase
 - **URL**: `[REDACTED_POSTGRES_URL]`
 - **Action**: Reset database password immediately
-- **Dashboard**: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/database
+- **Dashboard**: https://supabase.com/dashboard/project/[REDACTED]/settings/database
 
 ### 2. Redis (Upstash)
 - **Service**: Upstash Redis
@@ -26,7 +26,7 @@ API keys and credentials were accidentally committed to public GitHub repository
 - **Service Role Key**: `[REDACTED]` (full admin access)
 - **Anon Key**: `[REDACTED]` (public read access)
 - **Action**: Reset both keys in Supabase dashboard
-- **Dashboard**: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/api
+- **Dashboard**: https://supabase.com/dashboard/project/[REDACTED]/settings/api
 
 ### 4. Mapbox Token
 - **Token**: `[REDACTED_MAPBOX_TOKEN]`
@@ -51,9 +51,9 @@ API keys and credentials were accidentally committed to public GitHub repository
    - Update `.env.local` with new keys
 
 2. **Supabase**:
-   - Go to: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/database
+   - Go to: https://supabase.com/dashboard/project/[YOUR_PROJECT_ID]/settings/database
    - Reset database password
-   - Go to: https://supabase.com/dashboard/project/rxlsobbjaicryxxlcytc/settings/api
+   - Go to: https://supabase.com/dashboard/project/[YOUR_PROJECT_ID]/settings/api
    - Reset service role key (click "Reset") and anon key
    - Update `.env.local` with new values
 

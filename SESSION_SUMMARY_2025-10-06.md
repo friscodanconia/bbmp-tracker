@@ -263,10 +263,10 @@ All stored in `.env.local` (gitignored):
 
 ```bash
 # Database (Working)
-DATABASE_URL=postgresql://postgres.rxlsobbjaicryxxlcytc:***@aws-1-ap-southeast-1.pooler.supabase.com:6543/postgres
+DATABASE_URL=postgresql://postgres.[REDACTED]:***@[HOST]/postgres
 
 # Supabase
-SUPABASE_URL=https://rxlsobbjaicryxxlcytc.supabase.co
+SUPABASE_URL=https://[REDACTED].supabase.co
 SUPABASE_SERVICE_ROLE_KEY=eyJhbGci...
 SUPABASE_STORAGE_BUCKET=bbmp-artifacts
 SUPABASE_ANON_KEY=eyJhbGci...
