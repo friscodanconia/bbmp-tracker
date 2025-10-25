@@ -48,7 +48,7 @@ export async function POST(request: NextRequest) {
         // If no exact match, split address into parts and check each part
         const addressParts = address
           .split(/[,\s]+/)
-          .filter(part => part.length >= 3);
+          .filter((part: string) => part.length >= 3);
         
         for (const part of addressParts) {
           aliasMatch = await db.execute(sql`
