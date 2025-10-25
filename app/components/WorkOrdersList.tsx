@@ -394,8 +394,7 @@ export function WorkOrdersList({ wardId, initialFilters = {} }: WorkOrdersListPr
                       
                       <div className="mt-2">
                         <VerificationBadge 
-                          status={order.verificationStatus} 
-                          confidence={order.locationConfidence}
+                          status={order.verificationStatus as "Unverified" | "Verified" | "Partially_Verified" | "Disputed"} 
                         />
                       </div>
                     </div>
@@ -422,8 +421,7 @@ export function WorkOrdersList({ wardId, initialFilters = {} }: WorkOrdersListPr
                     
                     <div className="mt-2">
                       <VerificationBadge 
-                        status={order.verificationStatus} 
-                        confidence={order.locationConfidence}
+                        status={order.verificationStatus as "Unverified" | "Verified" | "Partially_Verified" | "Disputed"} 
                       />
                     </div>
                   </div>

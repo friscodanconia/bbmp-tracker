@@ -86,7 +86,6 @@ export function VerificationSystem({ workOrder }: VerificationSystemProps) {
         address={workOrder.locationAddress}
         lat={workOrder.locationLat ? Number(workOrder.locationLat) : undefined}
         lng={workOrder.locationLng ? Number(workOrder.locationLng) : undefined}
-        confidence={workOrder.locationConfidence ? Number(workOrder.locationConfidence) : undefined}
         workOrderDate={workOrder.workOrderDate}
         category={workOrder.category}
       />
