@@ -4,9 +4,9 @@
 
 export function getApiBaseUrl(): string {
   if (typeof window === 'undefined') {
-    // Server-side: use localhost:3000 for development
+    // Server-side: use environment variable or default domain
     return process.env.NODE_ENV === 'production' 
-      ? '' // Use relative URLs in production (works with any domain)
+      ? process.env.NEXT_PUBLIC_SITE_URL || 'https://namma.city'
       : 'http://localhost:3000';
   } else {
     // Client-side: use current origin in production, localhost in dev
