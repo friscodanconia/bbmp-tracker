@@ -29,7 +29,7 @@ export function StreetViewEmbed({
     const fetchApiKey = async () => {
       try {
         const API_BASE = process.env.NODE_ENV === 'production' 
-          ? 'https://bbmp-tracker.vercel.app' 
+          ? window.location.origin
           : 'http://localhost:3000';
         const response = await fetch(`${API_BASE}/api/google-maps-key`);
         if (response.ok) {

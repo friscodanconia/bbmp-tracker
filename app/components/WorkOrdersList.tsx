@@ -93,7 +93,7 @@ export function WorkOrdersList({ wardId, initialFilters = {} }: WorkOrdersListPr
       if (filters.contractor) queryParams.set('contractor', filters.contractor);
 
       const API_BASE = process.env.NODE_ENV === 'production' 
-        ? 'https://bbmp-tracker.vercel.app' 
+        ? window.location.origin
         : 'http://localhost:3000';
 
       const response = await fetch(`${API_BASE}/api/wards/${wardId}/work-orders?${queryParams}`);
