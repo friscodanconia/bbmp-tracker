@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { VerificationBadge } from '@/app/components/VerificationBadge';
 import { WorkOrdersList } from '@/app/components/WorkOrdersList';
+import { WardComparison } from '@/app/components/WardComparison';
 import { getApiBaseUrl } from '@/lib/api';
 
 async function getWardDetails(id: string) {
@@ -73,52 +74,89 @@ export default async function WardPage({
   return (
     <div className="min-h-screen bg-gray-50">
       {/* Header */}
-      <header className="bg-white shadow-sm">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-6">
-          <Link href="/wards" className="text-blue-600 hover:text-blue-800 text-sm mb-2 inline-block">
-            ← Back to Wards
+      <header className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+          <Link href="/wards" className="text-blue-100 hover:text-white text-sm mb-3 inline-flex items-center gap-1">
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+            </svg>
+            Back to All Wards
           </Link>
-          <div className="flex flex-col sm:flex-row sm:items-baseline gap-2 sm:gap-4">
-            <h1 className="text-2xl sm:text-3xl font-bold text-gray-900">
-              Ward {ward.wardNumberNew}
-              {ward.wardNumberOld && (
-                <span className="text-lg sm:text-xl text-gray-500 ml-2">(Old: {ward.wardNumberOld})</span>
-              )}
-            </h1>
+          <div className="flex items-start gap-4">
+            <div className="flex-1">
+              <h1 className="text-3xl sm:text-4xl font-bold mb-2">
+                {ward.wardNameOfficial}
+              </h1>
+              <div className="flex items-center gap-3 text-blue-100">
+                <span className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/20 rounded-full text-sm font-medium">
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14" />
+                  </svg>
+                  Ward #{ward.wardNumberNew}
+                </span>
+                {ward.wardNumberOld && (
+                  <span className="text-sm">
+                    Previously Ward #{ward.wardNumberOld}
+                  </span>
+                )}
+                {ward.zone && (
+                  <span className="text-sm">
+                    • {ward.zone}
+                  </span>
+                )}
+              </div>
+            </div>
           </div>
-          <h2 className="text-lg sm:text-xl text-gray-700 mt-1">{ward.wardNameOfficial}</h2>
-          {ward.zone && <p className="text-gray-600 mt-1">Zone: {ward.zone}</p>}
         </div>
       </header>
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-12">
         {/* Stats Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6 mb-6 sm:mb-8">
-          <div className="bg-white rounded-lg shadow p-3 sm:p-6">
-            <h3 className="text-xs sm:text-sm font-medium text-gray-500">Total Spending</h3>
-            <p className="mt-1 sm:mt-2 text-lg sm:text-2xl font-bold text-gray-900">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+          <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl shadow-lg p-4 sm:p-6">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-xs sm:text-sm font-medium opacity-90">Total Spending</h3>
+              <svg className="w-6 h-6 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+            </div>
+            <p className="text-2xl sm:text-3xl font-bold">
               ₹{stats?.totalSpending ? (Number(stats.totalSpending) / 10000000).toFixed(2) : '0'} Cr
             </p>
+            <p className="text-xs sm:text-sm opacity-90 mt-1">Across all projects</p>
           </div>
-          <div className="bg-white rounded-lg shadow p-3 sm:p-6">
-            <h3 className="text-xs sm:text-sm font-medium text-gray-500">Work Orders</h3>
-            <p className="mt-1 sm:mt-2 text-lg sm:text-2xl font-bold text-gray-900">
+          
+          <div className="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl shadow-lg p-4 sm:p-6">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-xs sm:text-sm font-medium opacity-90">Work Orders</h3>
+              <svg className="w-6 h-6 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+            </div>
+            <p className="text-2xl sm:text-3xl font-bold">
               {stats?.totalWorkOrders || 0}
             </p>
-          </div>
-          <div className="bg-white rounded-lg shadow p-3 sm:p-6">
-            <h3 className="text-xs sm:text-sm font-medium text-gray-500">Verified</h3>
-            <p className="mt-1 sm:mt-2 text-lg sm:text-2xl font-bold text-gray-900">
-              {stats?.verifiedCount || 0}
+            <p className="text-xs sm:text-sm opacity-90 mt-1">
+              {stats?.verifiedCount || 0} verified projects
             </p>
           </div>
-          <div className="bg-white rounded-lg shadow p-3 sm:p-6">
-            <h3 className="text-xs sm:text-sm font-medium text-gray-500">Population</h3>
-            <p className="mt-1 sm:mt-2 text-lg sm:text-2xl font-bold text-gray-900">
-              {ward.population?.toLocaleString() || '-'}
-            </p>
+          
+          <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl shadow-lg p-4 sm:p-6">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="text-xs sm:text-sm font-medium opacity-90">Data Updated</h3>
+              <svg className="w-6 h-6 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+              </svg>
+            </div>
+            <p className="text-2xl sm:text-3xl font-bold">March 2024</p>
+            <p className="text-xs sm:text-sm opacity-90 mt-1">Last sync from OpenCity</p>
           </div>
+        </div>
+
+        {/* Ward Comparison Dashboard */}
+        <div className="mb-6 sm:mb-8">
+          <WardComparison wardId={id} />
         </div>
 
         {/* Top Categories */}

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { LocationSearch } from '@/app/components/LocationSearch';
+import SearchTabSwitcher from '@/app/components/SearchTabSwitcher';
 import { getApiBaseUrl } from '@/lib/api';
 
 async function getStats() {
@@ -24,11 +24,11 @@ export default async function Home() {
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-4xl font-bold text-gray-900 tracking-tight">BBMP Work Tracker</h1>
-              <p className="mt-2 text-lg text-gray-600">Track public works and spending in your neighborhood</p>
+            <div className="text-center flex-1">
+              <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Your City, Your Money, Your Voice</h1>
+              <p className="mt-2 text-lg text-gray-600">Your guide to public works and civic improvements</p>
             </div>
-            <div className="hidden md:flex items-center gap-4">
+            <div className="hidden md:flex items-center gap-4 absolute right-8">
               <Link 
                 href="/wards" 
                 className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
@@ -48,58 +48,52 @@ export default async function Home() {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Hero Section - Search */}
-        <div className="mb-12">
-          <LocationSearch />
+        {/* Hero Section - Search with Border */}
+        <div className="mb-12 border-2 border-blue-200 rounded-2xl p-8 bg-gradient-to-br from-white to-blue-50 shadow-lg">
+          <SearchTabSwitcher />
         </div>
 
         {/* Quick Stats */}
         <div className="mb-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Platform Overview</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl shadow-lg p-6 hover:shadow-xl hover:scale-105 transition-all">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Work Orders</h3>
-                <div className="bg-blue-100 p-2 rounded-lg">
-                  <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                  </svg>
-                </div>
+                <h3 className="text-sm font-medium opacity-90 uppercase tracking-wide">Work Orders</h3>
+                <svg className="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">
-                {stats?.totalWorkOrders?.toLocaleString() || '14,339'}
+              <p className="text-4xl font-bold mb-1">
+                {stats?.totalWorkOrders?.toLocaleString() || '13,382'}
               </p>
-              <p className="text-sm text-gray-500">Tracked since Aug 2018</p>
+              <p className="text-sm opacity-90">Tracked since Aug 2018</p>
             </div>
             
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <div className="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl shadow-lg p-6 hover:shadow-xl hover:scale-105 transition-all">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Total Spending</h3>
-                <div className="bg-green-100 p-2 rounded-lg">
-                  <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
+                <h3 className="text-sm font-medium opacity-90 uppercase tracking-wide">Total Spending</h3>
+                <svg className="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">
-                ₹{stats?.totalSpending ? (Number(stats.totalSpending) / 10000000).toFixed(0) : '10,462'} Cr
+              <p className="text-4xl font-bold mb-1">
+                ₹{stats?.totalSpending ? (Number(stats.totalSpending) / 10000000).toFixed(0) : '7521'} Cr
               </p>
-              <p className="text-sm text-gray-500">Across 243 wards</p>
+              <p className="text-sm opacity-90">Across 243 wards</p>
             </div>
             
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+            <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl shadow-lg p-6 hover:shadow-xl hover:scale-105 transition-all">
               <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-semibold text-gray-600 uppercase tracking-wide">Verified</h3>
-                <div className="bg-purple-100 p-2 rounded-lg">
-                  <svg className="w-5 h-5 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                  </svg>
-                </div>
+                <h3 className="text-sm font-medium opacity-90 uppercase tracking-wide">Verified</h3>
+                <svg className="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
               </div>
-              <p className="text-3xl font-bold text-gray-900 mb-1">
-                {stats?.verifiedPercentage ? `${Math.round(stats.verifiedPercentage)}%` : '85%'}
+              <p className="text-4xl font-bold mb-1">
+                {stats?.verifiedPercentage ? `${Math.round(stats.verifiedPercentage)}%` : '3%'}
               </p>
-              <p className="text-sm text-gray-500">Street View verified</p>
+              <p className="text-sm opacity-90">Street View verified</p>
             </div>
           </div>
         </div>
@@ -110,75 +104,75 @@ export default async function Home() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Link
               href="/ward/87"
-              className="group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-lg hover:border-blue-500 transition-all"
+              className="group bg-white rounded-xl shadow-lg border-2 border-blue-200 p-6 hover:shadow-xl hover:border-blue-400 transition-all hover:scale-105"
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <span className="text-sm font-medium text-blue-600">Ward 87</span>
-                  <h3 className="text-lg font-bold text-gray-900 mt-1 group-hover:text-blue-600 transition">Koramangala</h3>
+                  <span className="text-sm font-semibold text-blue-600">Ward 87</span>
+                  <h3 className="text-xl font-bold text-gray-900 mt-1 group-hover:text-blue-600 transition">Koramangala</h3>
                 </div>
-                <svg className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 h-6 text-blue-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </div>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Total Spending</span>
-                  <span className="font-semibold text-gray-900">₹45.2 Cr</span>
+              <div className="space-y-3 mt-4 pt-4 border-t border-gray-100">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Total Spending</span>
+                  <span className="font-bold text-gray-900">₹45.2 Cr</span>
                 </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Work Orders</span>
-                  <span className="font-semibold text-gray-900">156</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Work Orders</span>
+                  <span className="font-bold text-gray-900">156</span>
                 </div>
               </div>
             </Link>
             
             <Link
               href="/ward/88"
-              className="group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-lg hover:border-blue-500 transition-all"
+              className="group bg-white rounded-xl shadow-lg border-2 border-green-200 p-6 hover:shadow-xl hover:border-green-400 transition-all hover:scale-105"
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <span className="text-sm font-medium text-blue-600">Ward 88</span>
-                  <h3 className="text-lg font-bold text-gray-900 mt-1 group-hover:text-blue-600 transition">Domlur</h3>
+                  <span className="text-sm font-semibold text-green-600">Ward 88</span>
+                  <h3 className="text-xl font-bold text-gray-900 mt-1 group-hover:text-green-600 transition">Domlur</h3>
                 </div>
-                <svg className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 h-6 text-green-400 group-hover:text-green-600 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </div>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Total Spending</span>
-                  <span className="font-semibold text-gray-900">₹38.7 Cr</span>
+              <div className="space-y-3 mt-4 pt-4 border-t border-gray-100">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Total Spending</span>
+                  <span className="font-bold text-gray-900">₹38.7 Cr</span>
                 </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Work Orders</span>
-                  <span className="font-semibold text-gray-900">142</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Work Orders</span>
+                  <span className="font-bold text-gray-900">142</span>
                 </div>
               </div>
             </Link>
             
             <Link
               href="/ward/89"
-              className="group bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-lg hover:border-blue-500 transition-all"
+              className="group bg-white rounded-xl shadow-lg border-2 border-purple-200 p-6 hover:shadow-xl hover:border-purple-400 transition-all hover:scale-105"
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
-                  <span className="text-sm font-medium text-blue-600">Ward 89</span>
-                  <h3 className="text-lg font-bold text-gray-900 mt-1 group-hover:text-blue-600 transition">Konena Agrahara</h3>
+                  <span className="text-sm font-semibold text-purple-600">Ward 89</span>
+                  <h3 className="text-xl font-bold text-gray-900 mt-1 group-hover:text-purple-600 transition">Konena Agrahara</h3>
                 </div>
-                <svg className="w-5 h-5 text-gray-400 group-hover:text-blue-600 transition" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-6 h-6 text-purple-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </div>
-              <div className="space-y-2">
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Total Spending</span>
-                  <span className="font-semibold text-gray-900">₹52.1 Cr</span>
+              <div className="space-y-3 mt-4 pt-4 border-t border-gray-100">
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Total Spending</span>
+                  <span className="font-bold text-gray-900">₹52.1 Cr</span>
                 </div>
-                <div className="flex items-center justify-between text-sm">
-                  <span className="text-gray-600">Work Orders</span>
-                  <span className="font-semibold text-gray-900">189</span>
+                <div className="flex items-center justify-between">
+                  <span className="text-sm text-gray-600">Work Orders</span>
+                  <span className="font-bold text-gray-900">189</span>
                 </div>
               </div>
             </Link>

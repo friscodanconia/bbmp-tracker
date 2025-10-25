@@ -5,11 +5,16 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start"
+    "start": "next start",
+    "qa-check": "python3 scripts/test_popular_searches.py",
+    "qa-full": "python3 scripts/comprehensive_search_qa.py",
+    "qa-build": "python3 scripts/comprehensive_search_qa.py && npm run build"
   },
   "dependencies": {
+    "@google/generative-ai": "^0.24.1",
     "@headlessui/react": "^2.2.9",
     "@supabase/supabase-js": "^2.58.0",
+    "@tailwindcss/typography": "^0.5.19",
     "clsx": "^2.1.1",
     "date-fns": "^4.1.0",
     "drizzle-kit": "^0.31.5",
@@ -19,6 +24,7 @@
     "postgres": "^3.4.7",
     "react": "19.1.0",
     "react-dom": "19.1.0",
+    "react-markdown": "^10.1.0",
     "recharts": "^3.2.1",
     "tailwind-merge": "^3.3.1"
   },

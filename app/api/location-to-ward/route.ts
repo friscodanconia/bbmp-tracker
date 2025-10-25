@@ -14,12 +14,70 @@ export async function POST(request: NextRequest) {
     }
 
     console.log('Received request:', { location, address });
-    let wardResult = null;
+    let wardResult: any = null;
     let resolvedLocation = location;
     let formattedAddress = address || '';
+    let matchedAlias: string | null = null;
+    let matchedOn: string | null = null;
 
-    // If address is provided but no coordinates, use Google Places API to geocode
-    if (address && !resolvedLocation) {
+    // FIRST: Try to match against database aliases if we have an address
+    if (address && !location) {
+      console.log('Checking database aliases for:', address);
+      
+      // First, try exact match with full address
+      let aliasMatch = await db.execute(sql`
+        SELECT w.ward_uid, w.ward_number_new, w.ward_name_official, w.zone, wa.alias
+        FROM ward_aliases wa
+        JOIN wards w ON wa.ward_uid = w.ward_uid
+        WHERE LOWER(wa.alias) = LOWER(${address.trim()})
+        LIMIT 1
+      `);
+      
+      if (aliasMatch.length > 0) {
+        const row: any = aliasMatch[0];
+        console.log('Found exact alias match:', { address, alias: row.alias, ward: row.ward_name_official });
+        wardResult = [{
+          wardUid: row.ward_uid,
+          wardNumberNew: row.ward_number_new,
+          wardNameOfficial: row.ward_name_official,
+          zone: row.zone,
+        }];
+        matchedAlias = row.alias;
+        matchedOn = address;
+      } else {
+        // If no exact match, split address into parts and check each part
+        const addressParts = address
+          .split(/[,\s]+/)
+          .filter(part => part.length >= 3);
+        
+        for (const part of addressParts) {
+          aliasMatch = await db.execute(sql`
+            SELECT w.ward_uid, w.ward_number_new, w.ward_name_official, w.zone, wa.alias
+            FROM ward_aliases wa
+            JOIN wards w ON wa.ward_uid = w.ward_uid
+            WHERE LOWER(wa.alias) = LOWER(${part})
+            LIMIT 1
+          `);
+          
+          if (aliasMatch.length > 0) {
+            const row: any = aliasMatch[0];
+            console.log('Found partial alias match:', { part, alias: row.alias, ward: row.ward_name_official });
+            wardResult = [{
+              wardUid: row.ward_uid,
+              wardNumberNew: row.ward_number_new,
+              wardNameOfficial: row.ward_name_official,
+              zone: row.zone,
+            }];
+            matchedAlias = row.alias;
+            matchedOn = part;
+            break; // Stop after first match
+          }
+        }
+      }
+    }
+
+    // If alias matching failed, try geocoding
+    if (!wardResult && address && !resolvedLocation) {
       const apiKey = process.env.GOOGLE_PLACES_API_KEY;
       console.log('Google Places API Key available:', !!apiKey);
       
@@ -139,6 +197,66 @@ export async function POST(request: NextRequest) {
       contractorName: r.contractor?.name || null,
     }));
 
+    // Calculate summary statistics
+    const totalSpending = wardWorkOrders.reduce((sum, wo) => 
+      sum + parseFloat(wo.sanctionedAmount?.toString() || '0'), 0);
+
+    const completedCount = wardWorkOrders.filter(wo => 
+      wo.completionDate !== null).length;
+
+    // Category breakdown
+    const categoryBreakdown = wardWorkOrders.reduce((acc, wo) => {
+      const cat = wo.category || 'Other';
+      if (!acc[cat]) {
+        acc[cat] = { count: 0, totalSpent: 0 };
+      }
+      acc[cat].count++;
+      acc[cat].totalSpent += parseFloat(wo.sanctionedAmount?.toString() || '0');
+      return acc;
+    }, {} as Record<string, { count: number; totalSpent: number }>);
+
+    const topCategories = Object.entries(categoryBreakdown)
+      .map(([category, data]) => ({ category, ...data }))
+      .sort((a, b) => b.totalSpent - a.totalSpent)
+      .slice(0, 5);
+
+    // Year-over-year comparison (2022-23 vs 2023-24)
+    const fy2022Orders = wardWorkOrders.filter(wo => {
+      const year = new Date(wo.workOrderDate).getFullYear();
+      return year === 2022 || (year === 2023 && new Date(wo.workOrderDate).getMonth() < 3);
+    });
+    const fy2023Orders = wardWorkOrders.filter(wo => {
+      const year = new Date(wo.workOrderDate).getFullYear();
+      return (year === 2023 && new Date(wo.workOrderDate).getMonth() >= 3) || year === 2024;
+    });
+
+    const fy2022Spending = fy2022Orders.reduce((sum, wo) => 
+      sum + parseFloat(wo.sanctionedAmount?.toString() || '0'), 0);
+    const fy2023Spending = fy2023Orders.reduce((sum, wo) => 
+      sum + parseFloat(wo.sanctionedAmount?.toString() || '0'), 0);
+
+    const yoyChange = fy2022Spending > 0 
+      ? ((fy2023Spending - fy2022Spending) / fy2022Spending) * 100 
+      : null;
+
+    // Top contractors
+    const contractorStats = wardWorkOrders
+      .filter(wo => wo.contractorName)
+      .reduce((acc, wo) => {
+        const name = wo.contractorName!;
+        if (!acc[name]) {
+          acc[name] = { count: 0, totalSpent: 0 };
+        }
+        acc[name].count++;
+        acc[name].totalSpent += parseFloat(wo.sanctionedAmount?.toString() || '0');
+        return acc;
+      }, {} as Record<string, { count: number; totalSpent: number }>);
+
+    const topContractors = Object.entries(contractorStats)
+      .map(([name, data]) => ({ name, ...data }))
+      .sort((a, b) => b.totalSpent - a.totalSpent)
+      .slice(0, 3);
+
     return NextResponse.json({
       ward: {
         wardUid: ward.wardUid,
@@ -146,8 +264,26 @@ export async function POST(request: NextRequest) {
         wardNameOfficial: ward.wardNameOfficial,
         zone: ward.zone,
       },
+      searchContext: {
+        originalQuery: address || location,
+        mappingMethod: matchedAlias ? 'alias' : (matchedOn || 'geocoding'),
+        matchedAlias: matchedAlias,
+      },
       workOrders: wardWorkOrders,
       totalWorkOrders: wardWorkOrders.length,
+      summary: {
+        totalSpending,
+        completionRate: wardWorkOrders.length > 0 ? (completedCount / wardWorkOrders.length) * 100 : 0,
+        completedCount,
+        categoryBreakdown: topCategories,
+        yearOverYear: {
+          fy2022: { count: fy2022Orders.length, spending: fy2022Spending },
+          fy2023: { count: fy2023Orders.length, spending: fy2023Spending },
+          changePercent: yoyChange,
+        },
+        topContractors,
+        dataLastUpdated: 'March 2024',
+      },
       message: `Found ${wardWorkOrders.length} work orders in ${ward.wardNameOfficial}`
     });
 

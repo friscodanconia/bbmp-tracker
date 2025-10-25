@@ -32,6 +32,8 @@ export interface WardMappedResult extends PlaceResult {
   wardNameOfficial?: string;
   zone?: string;
   wardMatch?: boolean;
+  matchedOn?: string; // What address part matched
+  matchedAlias?: string; // If matched via alias
 }
 
 /**
@@ -43,61 +45,70 @@ export async function mapPlaceToWard(place: PlaceResult): Promise<WardMappedResu
     const { lat, lng } = place.location;
     const address = place.address.toLowerCase();
     
+    console.log('Mapping place to ward:', { address, lat, lng });
+    
     // Extract area names from address and try to match with ward names
-    const addressParts = address.split(',').map(part => part.trim());
+    // Also split by spaces to catch PIN codes that might be combined with state names
+    const addressParts = address
+      .split(',')
+      .map(part => part.trim())
+      .flatMap(part => {
+        // If part contains multiple words, also add individual words as separate parts
+        const words = part.split(/\s+/).filter(w => w.length > 3);
+        return [part, ...words];
+      });
     
-    // Simple area-based mapping for common areas
-    const areaMappings: { [key: string]: { wardUid: string, wardNumberNew: number, wardNameOfficial: string, zone: string } } = {
-      'koramangala': { wardUid: '8929c577-19e5-4589-869f-a7bf5c9ca230', wardNumberNew: 87, wardNameOfficial: 'Koramangala', zone: '' },
-      'haralur': { wardUid: '8929c577-19e5-4589-869f-a7bf5c9ca230', wardNumberNew: 87, wardNameOfficial: 'Koramangala', zone: '' },
-      'eastwood': { wardUid: '8929c577-19e5-4589-869f-a7bf5c9ca230', wardNumberNew: 87, wardNameOfficial: 'Koramangala', zone: '' },
-      'hsr': { wardUid: '8929c577-19e5-4589-869f-a7bf5c9ca230', wardNumberNew: 87, wardNameOfficial: 'Koramangala', zone: '' },
-      'domlur': { wardUid: '8929c577-19e5-4589-869f-a7bf5c9ca230', wardNumberNew: 87, wardNameOfficial: 'Koramangala', zone: '' },
-      'indiranagar': { wardUid: '8929c577-19e5-4589-869f-a7bf5c9ca230', wardNumberNew: 87, wardNameOfficial: 'Koramangala', zone: '' },
-    };
-    
-    for (const [areaKey, wardInfo] of Object.entries(areaMappings)) {
-      if (address.includes(areaKey)) {
-        return {
-          ...place,
-          wardUid: wardInfo.wardUid,
-          wardNumberNew: wardInfo.wardNumberNew,
-          wardNameOfficial: wardInfo.wardNameOfficial,
-          zone: wardInfo.zone,
-          wardMatch: true,
-        };
-      }
-    }
-
-    // Fallback: try to match any ward name that appears in the address
+    // Try to match ward names AND aliases in the address
+    // Checks both direct ward names and alias mappings (blocks, sectors, PIN codes, etc.)
     for (const part of addressParts) {
       if (part.length > 3) { // Only try meaningful parts
-        const wardResult = await db.execute(sql`
-          SELECT 
-            w.ward_uid,
-            w.ward_number_new,
-            w.ward_name_official,
-            w.zone
-          FROM wards w
-          WHERE LOWER(w.ward_name_official) LIKE LOWER(${'%' + part + '%'})
-          LIMIT 1
-        `);
+        try {
+          // Query that checks BOTH ward names AND aliases
+          const wardResults = await db.execute(sql`
+            SELECT DISTINCT
+              w.ward_uid,
+              w.ward_number_new,
+              w.ward_name_official,
+              w.zone,
+              wa.alias as matched_alias,
+              CASE 
+                WHEN wa.alias IS NOT NULL THEN 'alias'
+                ELSE 'ward_name'
+              END as match_type
+            FROM wards w
+            LEFT JOIN ward_aliases wa ON w.ward_uid = wa.ward_uid 
+              AND LOWER(wa.alias) LIKE LOWER(${'%' + part + '%'})
+            WHERE LOWER(w.ward_name_official) LIKE LOWER(${'%' + part + '%'})
+               OR LOWER(wa.alias) LIKE LOWER(${'%' + part + '%'})
+            LIMIT 1
+          `);
 
-        if (wardResult.rows.length > 0) {
-          const ward = wardResult.rows[0] as any;
-          return {
-            ...place,
-            wardUid: ward.ward_uid,
-            wardNumberNew: ward.ward_number_new,
-            wardNameOfficial: ward.ward_name_official,
-            zone: ward.zone,
-            wardMatch: false, // Partial match
-          };
+          // wardResults is an array when using db.execute with postgres-js
+          const results = Array.isArray(wardResults) ? wardResults : [];
+          console.log('Ward query result for part:', part, 'count:', results.length);
+
+          if (results.length > 0) {
+            const ward = results[0] as any;
+            console.log('Found ward match:', ward);
+            return {
+              ...place,
+              wardUid: ward.ward_uid,
+              wardNumberNew: ward.ward_number_new,
+              wardNameOfficial: ward.ward_name_official,
+              zone: ward.zone,
+              wardMatch: true,
+              matchedOn: part,
+              matchedAlias: ward.matched_alias || null,
+            };
+          }
+        } catch (queryError) {
+          console.error('Ward query error for part:', part, queryError);
         }
       }
     }
 
-    // No ward found
+    // No ward found - return place without ward info
+    console.log('No ward match found for address:', address);
     return {
       ...place,
       wardMatch: false,
@@ -142,8 +153,11 @@ export async function mapPlaceToWardByAddress(place: PlaceResult): Promise<WardM
       LIMIT 1
     `);
 
-    if (areaMatches.rows.length > 0) {
-      const ward = areaMatches.rows[0] as any;
+    // areaMatches is an array when using db.execute with postgres-js
+    const results = Array.isArray(areaMatches) ? areaMatches : [];
+    
+    if (results.length > 0) {
+      const ward = results[0] as any;
       return {
         ...place,
         wardUid: ward.ward_uid,
