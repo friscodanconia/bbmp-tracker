@@ -11,8 +11,11 @@ export async function GET(request: NextRequest) {
     const limit = parseInt(searchParams.get('limit') || '100');
     const offset = parseInt(searchParams.get('offset') || '0');
 
-    // Build query
-    let query = db.select({
+    // Build query with ordering and pagination
+    const orderFn = order === 'desc' ? desc : asc;
+    const sortColumn = wards[sortBy as keyof typeof wards] || wards.wardNumberNew;
+    
+    const results = await db.select({
       wardUid: wards.wardUid,
       wardNumberNew: wards.wardNumberNew,
       wardNumberOld: wards.wardNumberOld,
@@ -21,16 +24,11 @@ export async function GET(request: NextRequest) {
       zone: wards.zone,
       areaSqKm: wards.areaSqKm,
       population: wards.population,
-    }).from(wards);
-
-    // Apply ordering
-    const orderFn = order === 'desc' ? desc : asc;
-    query = query.orderBy(orderFn(wards[sortBy as keyof typeof wards] || wards.wardNumberNew));
-
-    // Apply pagination
-    query = query.limit(limit).offset(offset);
-
-    const results = await query;
+    })
+    .from(wards)
+    .orderBy(orderFn(sortColumn))
+    .limit(limit)
+    .offset(offset);
 
     return NextResponse.json({
       wards: results,
