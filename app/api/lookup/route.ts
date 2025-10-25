@@ -92,8 +92,8 @@ export async function GET(request: NextRequest) {
             LIMIT 5
           `);
 
-          if (pinResults.rows.length > 0) {
-            results.push(...pinResults.rows.map((row: any) => ({
+          if (pinResults.length > 0) {
+            results.push(...pinResults.map((row: any) => ({
               wardUid: row.ward_uid,
               wardNumberNew: row.ward_number_new,
               wardNameOfficial: row.ward_name_official,
