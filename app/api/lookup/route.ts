@@ -165,8 +165,8 @@ export async function GET(request: NextRequest) {
           LIMIT 5
         `);
 
-        if (streetResults.rows.length > 0) {
-          results.push(...streetResults.rows.map((row: any) => ({
+        if (streetResults.length > 0) {
+          results.push(...streetResults.map((row: any) => ({
             wardUid: row.ward_uid,
             wardNumberNew: row.ward_number_new,
             wardNameOfficial: row.ward_name_official,
