@@ -1,0 +1,59 @@
+[gitleaks]
+    # Scan all files
+    path = "."
+    # Exit with code 1 if secrets are found
+    exit-code = 1
+    # Verbose output
+    verbose = true
+    # Redact secrets from output
+    redact = true
+
+[allowlist]
+    description = "Allowlist for false positives"
+    # Allow placeholder/example values
+    regexes = [
+        '''your_[a-z_]+_here''',
+        '''your-project''',
+        '''user:password@host''',
+        '''USER:PASS@HOST''',
+        '''postgres\.\.\.$'''
+    ]
+    # Allow documentation files with examples
+    paths = [
+        '''\.env\.example$''',
+        '''README\.md$''',
+        '''.*_STEPS\.md$''',
+        '''.*_REFERENCE\.md$''',
+        '''.*_INCIDENT\.md$''',
+        '''.*_SUMMARY.*\.md$'''
+    ]
+
+[[rules]]
+    id = "generic-api-key"
+    description = "Generic API Key"
+    regex = '''(?i)(api[_-]?key|apikey|access[_-]?key|secret[_-]?key|private[_-]?key)['":\s]*[=:]\s*['"]?([a-zA-Z0-9_\-]{20,})['"]?'''
+    tags = ["key", "api"]
+
+[[rules]]
+    id = "google-api-key"
+    description = "Google API Key"
+    regex = '''AIza[0-9A-Za-z\\-_]{35}'''
+    tags = ["google", "api"]
+
+[[rules]]
+    id = "supabase-url"
+    description = "Supabase URL"
+    regex = '''https://[a-zA-Z0-9-]+\.supabase\.co'''
+    tags = ["supabase", "url"]
+
+[[rules]]
+    id = "database-url"
+    description = "Database URL"
+    regex = '''(postgres|postgresql|mysql|mongodb)://[^\s]+'''
+    tags = ["database", "url"]
+
+[[rules]]
+    id = "jwt-secret"
+    description = "JWT Secret"
+    regex = '''(jwt[_-]?secret|jwt[_-]?key)['":\s]*[=:]\s*['"]?([a-zA-Z0-9_\-]{32,})['"]?'''
+    tags = ["jwt", "secret"]

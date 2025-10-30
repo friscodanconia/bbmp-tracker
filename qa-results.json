@@ -1,0 +1,1875 @@
+{
+  "timestamp": "2025-10-14T10:20:15.130895",
+  "total_queries": 123,
+  "summary": {
+    "success": 114,
+    "warning": 9,
+    "error": 0,
+    "critical": 0
+  },
+  "results": [
+    {
+      "query": "Koramangala",
+      "status": "PASS",
+      "response_time_ms": 1203,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Koramangala",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 48896000,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Indiranagar",
+      "status": "PASS",
+      "response_time_ms": 481,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "HSR Layout",
+      "status": "PASS",
+      "response_time_ms": 462,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "HSR Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 66579392,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Jayanagar",
+      "status": "PASS",
+      "response_time_ms": 473,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Malleshwaram",
+      "status": "PASS",
+      "response_time_ms": 466,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Malleshwaram",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 40848873,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "BTM Layout",
+      "status": "PASS",
+      "response_time_ms": 476,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "BTM Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 153642664,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Kengeri",
+      "status": "PASS",
+      "response_time_ms": 550,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Kengeri",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 9801580,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Yelahanka",
+      "status": "PASS",
+      "response_time_ms": 616,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Yelahanka Satellite Town",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 141102447,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Shantiniketan",
+      "status": "PASS",
+      "response_time_ms": 713,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Lakeside Habitat",
+      "status": "PASS",
+      "response_time_ms": 873,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Falcon City",
+      "status": "PASS",
+      "response_time_ms": 1081,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Tranquility",
+      "status": "PASS",
+      "response_time_ms": 901,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Tech Park",
+      "status": "PASS",
+      "response_time_ms": 661,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Kew Gardens",
+      "status": "PASS",
+      "response_time_ms": 1092,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Sunrise Park",
+      "status": "PASS",
+      "response_time_ms": 856,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Jade Pavilion",
+      "status": "PASS",
+      "response_time_ms": 2173,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Song of the South",
+      "status": "PASS",
+      "response_time_ms": 856,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Begur",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 27870498,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Glenbrook",
+      "status": "PASS",
+      "response_time_ms": 986,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Gateway",
+      "status": "PASS",
+      "response_time_ms": 848,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Metropolis",
+      "status": "PASS",
+      "response_time_ms": 711,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Millennium",
+      "status": "PASS",
+      "response_time_ms": 703,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Orchards",
+      "status": "PASS",
+      "response_time_ms": 1177,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Cosmopolis",
+      "status": "PASS",
+      "response_time_ms": 831,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Lakefront",
+      "status": "PASS",
+      "response_time_ms": 835,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Crescent",
+      "status": "PASS",
+      "response_time_ms": 829,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Panorama",
+      "status": "PASS",
+      "response_time_ms": 811,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Caladium",
+      "status": "PASS",
+      "response_time_ms": 2264,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Agrahara Dasarahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 65953233,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Golden Triangle",
+      "status": "PASS",
+      "response_time_ms": 1000,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Sarjapur Road",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Sobha City",
+      "status": "PASS",
+      "response_time_ms": 851,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Rajaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 100899921,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Dream Acres",
+      "status": "PASS",
+      "response_time_ms": 1623,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Silicon Oasis",
+      "status": "PASS",
+      "response_time_ms": 1181,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hosahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 39638348,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Iris",
+      "status": "PASS",
+      "response_time_ms": 1094,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Konena Agrahara",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 21166076,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Carnation",
+      "status": "PASS",
+      "response_time_ms": 859,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Rajaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 100899921,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Morzaria Grandeur",
+      "status": "PASS",
+      "response_time_ms": 2273,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hampi Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 111508630,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Indraprastha",
+      "status": "PASS",
+      "response_time_ms": 703,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Rajaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 100899921,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Emerald",
+      "status": "PASS",
+      "response_time_ms": 847,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Rajaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 100899921,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Rain Forest",
+      "status": "PASS",
+      "response_time_ms": 1615,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Winchester",
+      "status": "PASS",
+      "response_time_ms": 1086,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Purva Venezia",
+      "status": "PASS",
+      "response_time_ms": 2266,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Yelahanka Satellite Town",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 141102447,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Purva Fountain Square",
+      "status": "PASS",
+      "response_time_ms": 905,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "HAL Airport",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 106516071,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Purva Riviera",
+      "status": "PASS",
+      "response_time_ms": 1410,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Anjanapura",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 71838479,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Purva Skydale",
+      "status": "PASS",
+      "response_time_ms": 1742,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "HSR Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 66579392,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Purva Highland",
+      "status": "PASS",
+      "response_time_ms": 2154,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hebbal",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 63166004,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Embassy Golf Links",
+      "status": "PASS",
+      "response_time_ms": 1357,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hebbal",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 63166004,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Embassy Springs",
+      "status": "PASS",
+      "response_time_ms": 2053,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Konena Agrahara",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 21166076,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Embassy Pristine",
+      "status": "PASS",
+      "response_time_ms": 1866,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Bellandur",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Embassy Lake Terraces",
+      "status": "PASS",
+      "response_time_ms": 1015,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hebbal",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 63166004,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Embassy Boulevard",
+      "status": "PASS",
+      "response_time_ms": 827,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hosahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 39638348,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Mantri Classic",
+      "status": "PASS",
+      "response_time_ms": 644,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Mantri Espana",
+      "status": "PASS",
+      "response_time_ms": 1006,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Konena Agrahara",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 21166076,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Mantri Synergy",
+      "status": "PASS",
+      "response_time_ms": 1438,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hampi Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 111508630,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Salarpuria Sattva",
+      "status": "PASS",
+      "response_time_ms": 1790,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Atturu Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 318886039,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Salarpuria Greenage",
+      "status": "PASS",
+      "response_time_ms": 1438,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Begur",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 27870498,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Adarsh Palm Retreat",
+      "status": "PASS",
+      "response_time_ms": 1126,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Bellandur",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Adarsh Palm Meadows",
+      "status": "PASS",
+      "response_time_ms": 671,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Begur",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 27870498,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Godrej E City",
+      "status": "PASS",
+      "response_time_ms": 1299,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Konena Agrahara",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 21166076,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Godrej Woodsman Estate",
+      "status": "PASS",
+      "response_time_ms": 1506,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hebbal",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 63166004,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Total Environment Windmills of Your Mind",
+      "status": "PASS",
+      "response_time_ms": 831,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Shivaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Whitefield",
+      "status": "PASS",
+      "response_time_ms": 465,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Electronic City",
+      "status": "PASS",
+      "response_time_ms": 546,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Bommanahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 109793549,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Marathahalli",
+      "status": "PASS",
+      "response_time_ms": 466,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Banashankari",
+      "status": "PASS",
+      "response_time_ms": 495,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Banashankari Temple",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 82886511,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Rajajinagar",
+      "status": "PASS",
+      "response_time_ms": 475,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Rajaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 100899921,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Hebbal",
+      "status": "PASS",
+      "response_time_ms": 542,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hebbal",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 63166004,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "JP Nagar",
+      "status": "PASS",
+      "response_time_ms": 713,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hampi Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 111508630,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Basavanagudi",
+      "status": "PASS",
+      "response_time_ms": 603,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Basavanagudi",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 183137610,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Frazer Town",
+      "status": "PASS",
+      "response_time_ms": 919,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Yelahanka Satellite Town",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 141102447,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "CV Raman Nagar",
+      "status": "PASS",
+      "response_time_ms": 710,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Aramane Nagara",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 137212555,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sadashivanagar",
+      "status": "PASS",
+      "response_time_ms": 869,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hampi Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 111508630,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "RT Nagar",
+      "status": "PASS",
+      "response_time_ms": 783,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hampi Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 111508630,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Vijayanagar",
+      "status": "PASS",
+      "response_time_ms": 570,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vijayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 117354570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Yeshwanthpur",
+      "status": "PASS",
+      "response_time_ms": 452,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Yeshwanthpur",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 12640720,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Mahalakshmi Layout",
+      "status": "PASS",
+      "response_time_ms": 533,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Mahalakshmi Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 109197618,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Koramangala 4th Block",
+      "status": "PASS",
+      "response_time_ms": 556,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Koramangala 5th Block",
+      "status": "PASS",
+      "response_time_ms": 521,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "HSR Sector 1",
+      "status": "PASS",
+      "response_time_ms": 897,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "HSR Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 66579392,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "HSR Sector 2",
+      "status": "PASS",
+      "response_time_ms": 723,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "BTM Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 153642664,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "HSR Sector 3",
+      "status": "PASS",
+      "response_time_ms": 648,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "HSR Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 66579392,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "JP Nagar 7th Phase",
+      "status": "PASS",
+      "response_time_ms": 566,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "BTM 1st Stage",
+      "status": "PASS",
+      "response_time_ms": 481,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "BTM Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 153642664,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "BTM 2nd Stage",
+      "status": "PASS",
+      "response_time_ms": 571,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "BTM Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 153642664,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Jayanagar 4th Block",
+      "status": "PASS",
+      "response_time_ms": 541,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Jayanagar 9th Block",
+      "status": "PASS",
+      "response_time_ms": 707,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560034",
+      "status": "PASS",
+      "response_time_ms": 601,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560038",
+      "status": "PASS",
+      "response_time_ms": 529,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560102",
+      "status": "PASS",
+      "response_time_ms": 697,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Malleshwaram",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 40848873,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560076",
+      "status": "PASS",
+      "response_time_ms": 448,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560003",
+      "status": "PASS",
+      "response_time_ms": 537,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560008",
+      "status": "PASS",
+      "response_time_ms": 553,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560064",
+      "status": "PASS",
+      "response_time_ms": 528,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560064",
+      "status": "PASS",
+      "response_time_ms": 517,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560001",
+      "status": "PASS",
+      "response_time_ms": 544,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "560066",
+      "status": "PASS",
+      "response_time_ms": 537,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "MG Road",
+      "status": "PASS",
+      "response_time_ms": 720,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Shivaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 226185763,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Road",
+      "status": "PASS",
+      "response_time_ms": 710,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Commercial Street",
+      "status": "PASS",
+      "response_time_ms": 529,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Shivaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 226185763,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Mantri Square Mall",
+      "status": "PASS",
+      "response_time_ms": 869,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Malleshwaram",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 40848873,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Forum Mall Koramangala",
+      "status": "PASS",
+      "response_time_ms": 818,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Begur",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 27870498,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Orion Mall",
+      "status": "PASS",
+      "response_time_ms": 811,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Dr Rajkumar Ward",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Lalbagh",
+      "status": "PASS",
+      "response_time_ms": 1030,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Cubbon Park",
+      "status": "PASS",
+      "response_time_ms": 985,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Bangalore Palace",
+      "status": "PASS",
+      "response_time_ms": 638,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Vidhana Soudha",
+      "status": "PASS",
+      "response_time_ms": 1144,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Sampangiram Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 164543435,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Mantri Classik",
+      "status": "PASS",
+      "response_time_ms": 725,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Jayanagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 215847327,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Gatway",
+      "status": "PASS",
+      "response_time_ms": 821,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Shanti",
+      "status": "PASS",
+      "response_time_ms": 994,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Sillicon Oasis",
+      "status": "PASS",
+      "response_time_ms": 1295,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hosahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 39638348,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Purva Venesia",
+      "status": "PASS",
+      "response_time_ms": 2282,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Yelahanka Satellite Town",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 141102447,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Embassy Golf Link",
+      "status": "PASS",
+      "response_time_ms": 1339,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Hebbal",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 63166004,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Salarpuria Sattava",
+      "status": "PASS",
+      "response_time_ms": 1796,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Atturu Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 318886039,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Prestige Lakeside",
+      "status": "PASS",
+      "response_time_ms": 935,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Brigade Metro",
+      "status": "PASS",
+      "response_time_ms": 694,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "JP Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 184369307,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Sobha Dream",
+      "status": "PASS",
+      "response_time_ms": 1620,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Vasanth Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 356472570,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Windmills of your mind",
+      "status": "PASS",
+      "response_time_ms": 720,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Shivaji Nagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Palm Retreat",
+      "status": "PASS",
+      "response_time_ms": 1086,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Bellandur",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    },
+    {
+      "query": "Fountain Square",
+      "status": "PASS",
+      "response_time_ms": 984,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "HAL Airport",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 106516071,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Kormangala",
+      "status": "PASS",
+      "response_time_ms": 547,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Koramangala",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 48896000,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Indirangar",
+      "status": "PASS",
+      "response_time_ms": 595,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "HSR",
+      "status": "PASS",
+      "response_time_ms": 536,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "HSR Layout",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 66579392,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Domlur",
+      "status": "PASS",
+      "response_time_ms": 524,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Indiranagar",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 282129057,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Whitfiled",
+      "status": "PASS",
+      "response_time_ms": 691,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 80761905,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Electronic city phase 1",
+      "status": "PASS",
+      "response_time_ms": 729,
+      "category": "\u2705 PERFECT",
+      "severity": "SUCCESS",
+      "details": {
+        "ward_name": "Bommanahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 20,
+        "total_spending": 109793549,
+        "completion_rate": 0
+      },
+      "suggestions": []
+    },
+    {
+      "query": "Marathalli",
+      "status": "PASS",
+      "response_time_ms": 458,
+      "category": "\u26a0\ufe0f  ACCEPTABLE",
+      "severity": "WARNING",
+      "details": {
+        "ward_name": "Marathahalli",
+        "ward_number": "Unknown",
+        "work_orders_count": 0,
+        "total_spending": 0,
+        "completion_rate": 0
+      },
+      "suggestions": [
+        "Ward found but no work orders available"
+      ]
+    }
+  ]
+}
