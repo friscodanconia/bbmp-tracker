@@ -1,7 +1,7 @@
 import Link from 'next/link';
-import { motion } from 'framer-motion';
 import SearchTabSwitcher from '@/app/components/SearchTabSwitcher';
 import { ClickableCard } from '@/app/components/ClickableFeedback';
+import { AnimatedLink } from '@/app/components/AnimatedLink';
 import { getApiBaseUrl } from '@/lib/api';
 import { AnimatedCounter } from '@/app/components/AnimatedCounter';
 
@@ -32,22 +32,18 @@ export default async function Home() {
               <p className="mt-2 text-lg text-gray-600">Your guide to public works and civic improvements</p>
             </div>
             <div className="hidden md:flex items-center gap-4 absolute right-8">
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Link 
-                  href="/wards" 
-                  className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
-                >
-                  Browse Wards
-                </Link>
-              </motion.div>
-              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                <Link 
-                  href="/how-it-works" 
-                  className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
-                >
-                  How It Works
-                </Link>
-              </motion.div>
+              <AnimatedLink
+                href="/wards"
+                className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
+              >
+                Browse Wards
+              </AnimatedLink>
+              <AnimatedLink
+                href="/how-it-works"
+                className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
+              >
+                How It Works
+              </AnimatedLink>
             </div>
           </div>
         </div>
@@ -284,14 +280,14 @@ export default async function Home() {
               <h4 className="text-white font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-sm">
                 <li>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Link href="/wards" className="hover:text-white transition inline-block">All Wards</Link>
-                  </motion.div>
+                  <AnimatedLink href="/wards" className="hover:text-white transition inline-block">
+                    All Wards
+                  </AnimatedLink>
                 </li>
                 <li>
-                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                    <Link href="/how-it-works" className="hover:text-white transition inline-block">How It Works</Link>
-                  </motion.div>
+                  <AnimatedLink href="/how-it-works" className="hover:text-white transition inline-block">
+                    How It Works
+                  </AnimatedLink>
                 </li>
               </ul>
             </div>

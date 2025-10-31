@@ -4,7 +4,7 @@ import { getApiBaseUrl } from '@/lib/api';
 async function getWards() {
   try {
     const res = await fetch(`${getApiBaseUrl()}/api/wards?limit=243`, {
-      cache: 'no-store',
+      next: { revalidate: 3600 }, // Revalidate every hour
     });
     if (!res.ok) {
       throw new Error(`Failed to fetch wards: ${res.status}`);
