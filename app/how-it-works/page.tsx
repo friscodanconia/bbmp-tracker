@@ -166,15 +166,6 @@ export default function HowItWorksPage() {
               <li>Contributing to the codebase (open source)</li>
             </ul>
           </section>
-
-          {/* Contact */}
-          <section className="border-t pt-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-3">Questions or Feedback?</h2>
-            <p className="text-gray-700">
-              For data corrections, partnership inquiries, or technical questions, please reach out
-              via GitHub or email (contact details to be added).
-            </p>
-          </section>
         </div>
       </main>
     </div>
