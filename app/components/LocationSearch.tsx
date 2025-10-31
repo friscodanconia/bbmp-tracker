@@ -304,9 +304,9 @@ export function LocationSearch() {
         </div>
 
         {/* Quick suggestions - compact on mobile with horizontal scroll */}
-        <div className="mt-8 pt-6 border-t border-gray-100">
-          <p className="text-sm font-medium text-gray-700 mb-4 text-center">Popular Searches</p>
-          <div className="flex gap-2 overflow-x-auto flex-nowrap -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center">
+        <div className="mt-8 pt-6 border-t border-gray-200">
+          <p className="text-sm font-medium text-gray-900 mb-4 text-center">Popular Searches</p>
+          <div className="flex gap-2 overflow-x-auto flex-nowrap -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap sm:justify-center pb-2">
             {[
               'Koramangala', 
               'Indiranagar', 
@@ -320,7 +320,7 @@ export function LocationSearch() {
               <motion.button
                 key={item}
                 onClick={() => setAddress(item)}
-                className="flex-shrink-0 px-4 py-2 text-sm bg-gradient-to-r from-gray-50 to-gray-100 hover:from-blue-50 hover:to-blue-100 text-gray-700 hover:text-blue-700 rounded-full transition-all border border-gray-200 hover:border-blue-300 font-medium"
+                className="flex-shrink-0 px-4 py-2 text-sm bg-gray-100 hover:bg-blue-100 text-gray-800 hover:text-blue-700 rounded-full transition-all border border-gray-300 hover:border-blue-300 font-medium"
                 whileHover={{ scale: 1.05 }}
                 whileTap={{ scale: 0.95 }}
               >
@@ -791,7 +791,7 @@ export function LocationSearch() {
 
       {/* Example Searches - hide on mobile to avoid duplication and vertical push */}
       {!result && !error && (
-        <div className="hidden md:block bg-gradient-to-br from-gray-50 to-blue-50 rounded-xl p-6 border border-gray-200">
+        <div className="hidden md:block bg-gradient-to-br from-blue-50 to-indigo-50 rounded-xl p-6 border-2 border-blue-200 shadow-sm">
           <h4 className="text-lg font-semibold text-gray-900 mb-4 flex items-center gap-2">
             <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -799,8 +799,11 @@ export function LocationSearch() {
             Popular Searches
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div>
-              <h5 className="font-medium text-gray-700 mb-3">📍 Area Names</h5>
+            <div className="bg-white rounded-lg p-4 border border-gray-200">
+              <h5 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                <span>📍</span>
+                <span>Area Names</span>
+              </h5>
               <div className="flex flex-wrap gap-2">
                 {['Koramangala', 'Indiranagar', 'HSR Layout', 'Jayanagar', 'Malleshwaram'].map(area => (
                   <button
@@ -809,15 +812,18 @@ export function LocationSearch() {
                       setAddress(area);
                       setError(null);
                     }}
-                    className="px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded-full transition-colors border border-gray-200"
+                    className="px-3 py-2 text-sm bg-gray-50 hover:bg-blue-100 text-gray-800 hover:text-blue-700 rounded-full transition-colors border border-gray-300 hover:border-blue-300 font-medium"
                   >
                     {area}
                   </button>
                 ))}
               </div>
             </div>
-            <div>
-              <h5 className="font-medium text-gray-700 mb-3">🏢 Landmarks & Addresses</h5>
+            <div className="bg-white rounded-lg p-4 border border-gray-200">
+              <h5 className="font-medium text-gray-900 mb-3 flex items-center gap-2">
+                <span>🏢</span>
+                <span>Landmarks & Addresses</span>
+              </h5>
               <div className="flex flex-wrap gap-2">
                 {[
                   { label: 'Mantri Square Mall', value: 'Mantri Square' },
@@ -832,7 +838,7 @@ export function LocationSearch() {
                       setAddress(item.value);
                       setError(null);
                     }}
-                    className="px-3 py-2 text-sm text-gray-700 hover:bg-blue-100 hover:text-blue-700 rounded-full transition-colors border border-gray-200"
+                    className="px-3 py-2 text-sm bg-gray-50 hover:bg-blue-100 text-gray-800 hover:text-blue-700 rounded-full transition-colors border border-gray-300 hover:border-blue-300 font-medium"
                   >
                     {item.label}
                   </button>
