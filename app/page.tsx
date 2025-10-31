@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import SearchTabSwitcher from '@/app/components/SearchTabSwitcher';
 import { getApiBaseUrl } from '@/lib/api';
+import { AnimatedCounter } from '@/app/components/AnimatedCounter';
 
 async function getStats() {
   try {
@@ -65,7 +66,11 @@ export default async function Home() {
                 </svg>
               </div>
               <p className="text-4xl font-bold mb-1">
-                {stats?.totalWorkOrders?.toLocaleString() || '13,382'}
+                <AnimatedCounter 
+                  value={stats?.totalWorkOrders || 13382}
+                  duration={2}
+                  className="inline-block"
+                />
               </p>
               <p className="text-sm opacity-90">Tracked since Aug 2018</p>
             </div>
@@ -78,7 +83,15 @@ export default async function Home() {
                 </svg>
               </div>
               <p className="text-4xl font-bold mb-1">
-                ₹{stats?.totalSpending ? (Number(stats.totalSpending) / 10000000).toFixed(0) : '7521'} Cr
+                <AnimatedCounter
+                  value={stats?.totalSpending ? Number(stats.totalSpending) / 10000000 : 7521}
+                  duration={2}
+                  decimals={0}
+                  prefix="₹"
+                  suffix=" Cr"
+                  formatter={(val) => `₹${Math.round(val).toLocaleString('en-IN')} Cr`}
+                  className="inline-block"
+                />
               </p>
               <p className="text-sm opacity-90">Across 243 wards</p>
             </div>
@@ -91,7 +104,12 @@ export default async function Home() {
                 </svg>
               </div>
               <p className="text-4xl font-bold mb-1">
-                {stats?.verifiedPercentage ? `${Math.round(stats.verifiedPercentage)}%` : '3%'}
+                <AnimatedCounter
+                  value={stats?.verifiedPercentage ? Math.round(stats.verifiedPercentage) : 3}
+                  duration={2}
+                  suffix="%"
+                  className="inline-block"
+                />
               </p>
               <p className="text-sm opacity-90">Street View verified</p>
             </div>

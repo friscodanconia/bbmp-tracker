@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { VerificationSystem } from '@/app/components/VerificationSystem';
 import { getApiBaseUrl } from '@/lib/api';
+import { CategoryIconBadge } from '@/app/components/CategoryIcons';
 
 async function getWorkOrder(id: string) {
   try {
@@ -104,14 +105,9 @@ export default async function WorkOrderPage({ params }: { params: Promise<{ id: 
 
               <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">
                 <div className="flex items-center gap-3 mb-2">
-                  <div className="bg-blue-100 p-2 rounded-lg">
-                    <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z" />
-                    </svg>
-                  </div>
                   <p className="text-xs font-semibold text-gray-500 uppercase tracking-wide">Category</p>
                 </div>
-                <p className="text-lg font-semibold text-gray-900">{workOrder.category}</p>
+                <CategoryIconBadge category={workOrder.category} size="md" />
               </div>
 
               <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-5">

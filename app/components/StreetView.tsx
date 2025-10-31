@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 
 interface StreetViewProps {
   lat: number | string; // Database returns decimals as strings
@@ -9,9 +10,16 @@ interface StreetViewProps {
   pitch?: number;
   className?: string;
   interactive?: boolean;
+  size?: 'thumbnail' | 'medium' | 'large';
 }
 
-export function StreetViewThumbnail({ lat, lng, heading = 0, className = '' }: StreetViewProps) {
+export function StreetViewThumbnail({ 
+  lat, 
+  lng, 
+  heading = 0, 
+  className = '',
+  size = 'thumbnail'
+}: StreetViewProps) {
   const apiKey = process.env.NEXT_PUBLIC_GOOGLE_PLACES_API_KEY;
   
   if (!apiKey) return null;
@@ -20,11 +28,24 @@ export function StreetViewThumbnail({ lat, lng, heading = 0, className = '' }: S
   const latitude = typeof lat === 'string' ? parseFloat(lat) : lat;
   const longitude = typeof lng === 'string' ? parseFloat(lng) : lng;
   
+  // Size mapping for Street View images
+  const sizeMap = {
+    thumbnail: '400x300',
+    medium: '600x400',
+    large: '800x600',
+  };
+  
   // Static Street View image
-  const imageUrl = `https://maps.googleapis.com/maps/api/streetview?size=400x300&location=${latitude},${longitude}&heading=${heading}&pitch=0&key=${apiKey}`;
+  const imageUrl = `https://maps.googleapis.com/maps/api/streetview?size=${sizeMap[size]}&location=${latitude},${longitude}&heading=${heading}&pitch=0&key=${apiKey}`;
   
   return (
-    <div className={`relative overflow-hidden rounded-lg ${className}`}>
+    <motion.div 
+      className={`relative overflow-hidden rounded-lg ${className}`}
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      transition={{ duration: 0.3 }}
+      whileHover={{ scale: 1.02 }}
+    >
       <img
         src={imageUrl}
         alt="Street View"
@@ -37,7 +58,7 @@ export function StreetViewThumbnail({ lat, lng, heading = 0, className = '' }: S
         </svg>
         Street View
       </div>
-    </div>
+    </motion.div>
   );
 }
 
