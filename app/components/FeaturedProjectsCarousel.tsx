@@ -108,15 +108,15 @@ export function FeaturedProjectsCarousel({
             transition={{ duration: 0.3 }}
           >
             <Link href={`/work-order/${currentProject.workOrderId}`}>
-              <div className="grid md:grid-cols-2 gap-0">
+              <div className="grid md:grid-cols-[0.9fr,1.1fr] gap-0">
                 {/* Image Section */}
                 {currentProject.locationLat && currentProject.locationLng && (
-                  <div className="relative h-64 md:h-full min-h-[300px]">
+                  <div className="relative h-64 md:h-[400px] md:max-h-[400px]">
                     <StreetViewThumbnail
                       lat={currentProject.locationLat}
                       lng={currentProject.locationLng}
                       size="large"
-                      className="h-full w-full"
+                      className="h-full w-full object-cover"
                     />
                     <div className="absolute top-4 left-4">
                       <CategoryIconBadge category={currentProject.category} size="md" />
@@ -125,13 +125,13 @@ export function FeaturedProjectsCarousel({
                 )}
 
                 {/* Content Section */}
-                <div className="p-8 flex flex-col justify-center">
+                <div className="p-6 md:p-8 flex flex-col justify-center min-h-[300px]">
                   <div className="mb-4">
                     <span className="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">
                       #{currentProject.workOrderNumber}
                     </span>
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-4 line-clamp-3">
+                  <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 line-clamp-3">
                     {cleanDescription(currentProject.description, currentProject.category)}
                   </h3>
                   <div className="space-y-3 mb-6">
