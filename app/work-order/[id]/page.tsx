@@ -4,6 +4,7 @@ import { HomeButton } from '@/app/components/HomeButton';
 import { ImageCarousel } from '@/app/components/ImageCarousel';
 import { getApiBaseUrl } from '@/lib/api';
 import { CategoryIconBadge } from '@/app/components/CategoryIcons';
+import { cleanDescription } from '@/lib/description-utils';
 
 async function getWorkOrder(id: string) {
   try {
@@ -62,8 +63,9 @@ export default async function WorkOrderPage({ params }: { params: Promise<{ id: 
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-3">
                 <h1 className="text-3xl font-bold text-gray-900">
-                  {workOrder.description}
+                  {cleanDescription(workOrder.description, workOrder.category)}
                 </h1>
+                <CategoryIconBadge category={workOrder.category} size="lg" />
               </div>
               <div className="flex items-center gap-4 text-sm text-gray-600">
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-gray-100 font-mono">
