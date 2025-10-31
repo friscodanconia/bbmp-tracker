@@ -2,6 +2,8 @@ import Link from 'next/link';
 import SearchTabSwitcher from '@/app/components/SearchTabSwitcher';
 import { ClickableCard } from '@/app/components/ClickableFeedback';
 import { AnimatedLink } from '@/app/components/AnimatedLink';
+import { FeaturedProjectsWrapper } from '@/app/components/FeaturedProjectsWrapper';
+import { InteractiveWardExplorer } from '@/app/components/InteractiveWardExplorer';
 import { getApiBaseUrl } from '@/lib/api';
 import { AnimatedCounter } from '@/app/components/AnimatedCounter';
 
@@ -117,6 +119,12 @@ export default async function Home() {
             </div>
           </div>
         </div>
+
+        {/* Featured Projects */}
+        <FeaturedProjectsWrapper className="mb-12" />
+
+        {/* Interactive Ward Explorer */}
+        <InteractiveWardExplorer className="mb-12" />
 
         {/* Featured Wards */}
         <div className="mb-12">

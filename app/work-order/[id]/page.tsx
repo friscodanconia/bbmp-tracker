@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { VerificationSystem } from '@/app/components/VerificationSystem';
 import { HomeButton } from '@/app/components/HomeButton';
+import { ImageCarousel } from '@/app/components/ImageCarousel';
 import { getApiBaseUrl } from '@/lib/api';
 import { CategoryIconBadge } from '@/app/components/CategoryIcons';
 
@@ -175,14 +176,49 @@ export default async function WorkOrderPage({ params }: { params: Promise<{ id: 
                 <h2 className="text-xl font-semibold mb-4">Location</h2>
                 <p className="text-gray-700">{workOrder.locationAddress}</p>
                 {workOrder.locationLat && workOrder.locationLng && (
-                  <p className="text-sm text-gray-500 mt-2">
-                    Coordinates: {workOrder.locationLat}, {workOrder.locationLng}
-                    {workOrder.locationConfidence && (
-                      <span className="ml-2">
-                        (Confidence: {Math.round(Number(workOrder.locationConfidence) * 100)}%)
-                      </span>
-                    )}
-                  </p>
+                  <>
+                    <p className="text-sm text-gray-500 mt-2">
+                      Coordinates: {workOrder.locationLat}, {workOrder.locationLng}
+                      {workOrder.locationConfidence && (
+                        <span className="ml-2">
+                          (Confidence: {Math.round(Number(workOrder.locationConfidence) * 100)}%)
+                        </span>
+                      )}
+                    </p>
+                    {/* Street View Carousel */}
+                    <div className="mt-6">
+                      <ImageCarousel
+                        images={[
+                          {
+                            lat: workOrder.locationLat,
+                            lng: workOrder.locationLng,
+                            heading: 0,
+                            label: 'Current View',
+                          },
+                          {
+                            lat: workOrder.locationLat,
+                            lng: workOrder.locationLng,
+                            heading: 90,
+                            label: '90° View',
+                          },
+                          {
+                            lat: workOrder.locationLat,
+                            lng: workOrder.locationLng,
+                            heading: 180,
+                            label: '180° View',
+                          },
+                          {
+                            lat: workOrder.locationLat,
+                            lng: workOrder.locationLng,
+                            heading: 270,
+                            label: '270° View',
+                          },
+                        ]}
+                        autoRotate={false}
+                        className="mt-4"
+                      />
+                    </div>
+                  </>
                 )}
               </div>
             )}
