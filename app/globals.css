@@ -37,3 +37,21 @@ body {
 .animate-shimmer {
   animation: shimmer 2s infinite;
 }
+
+/* Click feedback styles */
+a:active,
+button:active {
+  transform: scale(0.98);
+  transition: transform 0.1s ease;
+}
+
+/* Ensure smooth transitions for all interactive elements */
+a,
+button {
+  transition: transform 0.1s ease, opacity 0.2s ease;
+}
+
+a:active:not(:disabled),
+button:active:not(:disabled) {
+  opacity: 0.8;
+}

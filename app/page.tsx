@@ -1,5 +1,7 @@
 import Link from 'next/link';
+import { motion } from 'framer-motion';
 import SearchTabSwitcher from '@/app/components/SearchTabSwitcher';
+import { ClickableCard } from '@/app/components/ClickableFeedback';
 import { getApiBaseUrl } from '@/lib/api';
 import { AnimatedCounter } from '@/app/components/AnimatedCounter';
 
@@ -30,18 +32,22 @@ export default async function Home() {
               <p className="mt-2 text-lg text-gray-600">Your guide to public works and civic improvements</p>
             </div>
             <div className="hidden md:flex items-center gap-4 absolute right-8">
-              <Link 
-                href="/wards" 
-                className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
-              >
-                Browse Wards
-              </Link>
-              <Link 
-                href="/how-it-works" 
-                className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
-              >
-                How It Works
-              </Link>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Link 
+                  href="/wards" 
+                  className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
+                >
+                  Browse Wards
+                </Link>
+              </motion.div>
+              <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                <Link 
+                  href="/how-it-works" 
+                  className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
+                >
+                  How It Works
+                </Link>
+              </motion.div>
             </div>
           </div>
         </div>
@@ -120,9 +126,10 @@ export default async function Home() {
         <div className="mb-12">
           <h2 className="text-2xl font-bold text-gray-900 mb-6">Popular Wards</h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Link
+            <ClickableCard
               href="/ward/87"
-              className="group bg-white rounded-xl shadow-lg border-2 border-blue-200 p-6 hover:shadow-xl hover:border-blue-400 transition-all hover:scale-105"
+              className="group bg-white rounded-xl shadow-lg border-2 border-blue-200 p-6 hover:shadow-xl hover:border-blue-400 transition-all"
+              delay={0}
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
@@ -143,11 +150,12 @@ export default async function Home() {
                   <span className="font-bold text-gray-900">156</span>
                 </div>
               </div>
-            </Link>
+            </ClickableCard>
             
-            <Link
+            <ClickableCard
               href="/ward/88"
-              className="group bg-white rounded-xl shadow-lg border-2 border-green-200 p-6 hover:shadow-xl hover:border-green-400 transition-all hover:scale-105"
+              className="group bg-white rounded-xl shadow-lg border-2 border-green-200 p-6 hover:shadow-xl hover:border-green-400 transition-all"
+              delay={0.1}
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
@@ -168,11 +176,12 @@ export default async function Home() {
                   <span className="font-bold text-gray-900">142</span>
                 </div>
               </div>
-            </Link>
+            </ClickableCard>
             
-            <Link
+            <ClickableCard
               href="/ward/89"
-              className="group bg-white rounded-xl shadow-lg border-2 border-purple-200 p-6 hover:shadow-xl hover:border-purple-400 transition-all hover:scale-105"
+              className="group bg-white rounded-xl shadow-lg border-2 border-purple-200 p-6 hover:shadow-xl hover:border-purple-400 transition-all"
+              delay={0.2}
             >
               <div className="flex items-start justify-between mb-3">
                 <div>
@@ -193,7 +202,7 @@ export default async function Home() {
                   <span className="font-bold text-gray-900">189</span>
                 </div>
               </div>
-            </Link>
+            </ClickableCard>
           </div>
         </div>
 
@@ -274,8 +283,16 @@ export default async function Home() {
             <div>
               <h4 className="text-white font-semibold mb-4">Quick Links</h4>
               <ul className="space-y-2 text-sm">
-                <li><Link href="/wards" className="hover:text-white transition">All Wards</Link></li>
-                <li><Link href="/how-it-works" className="hover:text-white transition">How It Works</Link></li>
+                <li>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Link href="/wards" className="hover:text-white transition inline-block">All Wards</Link>
+                  </motion.div>
+                </li>
+                <li>
+                  <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
+                    <Link href="/how-it-works" className="hover:text-white transition inline-block">How It Works</Link>
+                  </motion.div>
+                </li>
               </ul>
             </div>
             <div>

@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
+import { motion } from 'framer-motion';
 import { WardSummaryCards } from './WardSummaryCards';
 import { CategoryBreakdown } from './CategoryBreakdown';
 import { StreetViewThumbnail, StreetViewModal } from './StreetView';
@@ -281,10 +282,12 @@ export function LocationSearch() {
               </div>
             )}
           </div>
-          <button
+          <motion.button
             onClick={handleSearch}
             disabled={isLoading || !address.trim()}
-            className="px-8 py-4 bg-blue-600 text-white font-semibold text-lg rounded-xl hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl active:scale-95"
+            className="px-8 py-4 bg-blue-600 text-white font-semibold text-lg rounded-xl hover:bg-blue-700 disabled:bg-gray-300 disabled:cursor-not-allowed transition-all shadow-lg hover:shadow-xl"
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
             {isLoading ? (
               <span className="flex items-center gap-2">
@@ -312,13 +315,15 @@ export function LocationSearch() {
               'Kengeri',
               'Yelahanka'
             ].map((item) => (
-              <button
+              <motion.button
                 key={item}
                 onClick={() => setAddress(item)}
                 className="flex-shrink-0 px-4 py-2 text-sm bg-gradient-to-r from-gray-50 to-gray-100 hover:from-blue-50 hover:to-blue-100 text-gray-700 hover:text-blue-700 rounded-full transition-all border border-gray-200 hover:border-blue-300 font-medium"
+                whileHover={{ scale: 1.05 }}
+                whileTap={{ scale: 0.95 }}
               >
                 {item}
-              </button>
+              </motion.button>
             ))}
           </div>
         </div>
