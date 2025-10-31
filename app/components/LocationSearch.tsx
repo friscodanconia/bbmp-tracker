@@ -298,7 +298,7 @@ export function LocationSearch() {
                 Searching...
               </span>
             ) : 'Search'}
-          </button>
+          </motion.button>
         </div>
 
         {/* Quick suggestions - compact on mobile with horizontal scroll */}
