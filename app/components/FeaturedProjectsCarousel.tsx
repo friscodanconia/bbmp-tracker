@@ -93,7 +93,7 @@ export function FeaturedProjectsCarousel({
                     </span>
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4 line-clamp-3">
-                    {currentProject.description.replace(/<[^>]*>/g, '').split('</a>').pop()?.trim() || currentProject.description}
+                    {cleanDescription(currentProject.description)}
                   </h3>
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center gap-2">
