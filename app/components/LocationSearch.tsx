@@ -804,7 +804,7 @@ export function LocationSearch() {
                 <span>📍</span>
                 <span>Area Names</span>
               </h5>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-nowrap gap-2 overflow-x-auto pb-2">
                 {['Koramangala', 'Indiranagar', 'HSR Layout', 'Jayanagar', 'Malleshwaram'].map(area => (
                   <button
                     key={area}
@@ -812,7 +812,7 @@ export function LocationSearch() {
                       setAddress(area);
                       setError(null);
                     }}
-                    className="px-3 py-2 text-sm bg-gray-50 hover:bg-blue-100 text-gray-800 hover:text-blue-700 rounded-full transition-colors border border-gray-300 hover:border-blue-300 font-medium"
+                    className="flex-shrink-0 px-3 py-2 text-sm bg-gray-50 hover:bg-blue-100 text-gray-800 hover:text-blue-700 rounded-full transition-colors border border-gray-300 hover:border-blue-300 font-medium"
                   >
                     {area}
                   </button>
@@ -824,7 +824,7 @@ export function LocationSearch() {
                 <span>🏢</span>
                 <span>Landmarks & Addresses</span>
               </h5>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-nowrap gap-2 overflow-x-auto pb-2">
                 {[
                   { label: 'Mantri Square Mall', value: 'Mantri Square' },
                   { label: 'Apollo Hospital', value: 'Apollo Hospital Bangalore' },
@@ -838,7 +838,7 @@ export function LocationSearch() {
                       setAddress(item.value);
                       setError(null);
                     }}
-                    className="px-3 py-2 text-sm bg-gray-50 hover:bg-blue-100 text-gray-800 hover:text-blue-700 rounded-full transition-colors border border-gray-300 hover:border-blue-300 font-medium"
+                    className="flex-shrink-0 px-3 py-2 text-sm bg-gray-50 hover:bg-blue-100 text-gray-800 hover:text-blue-700 rounded-full transition-colors border border-gray-300 hover:border-blue-300 font-medium"
                   >
                     {item.label}
                   </button>
