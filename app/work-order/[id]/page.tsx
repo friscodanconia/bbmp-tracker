@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { VerificationSystem } from '@/app/components/VerificationSystem';
+import { HomeButton } from '@/app/components/HomeButton';
 import { getApiBaseUrl } from '@/lib/api';
 import { CategoryIconBadge } from '@/app/components/CategoryIcons';
 
@@ -47,12 +48,15 @@ export default async function WorkOrderPage({ params }: { params: Promise<{ id: 
       {/* Header */}
       <header className="bg-white border-b border-gray-200">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <Link href="/" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm font-medium mb-4 transition-colors group">
-            <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
-            Back to Home
-          </Link>
+          <div className="flex items-center justify-between mb-4">
+            <Link href="/" className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-800 text-sm font-medium transition-colors group">
+              <svg className="w-4 h-4 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+              </svg>
+              Back to Home
+            </Link>
+            <HomeButton variant="both" />
+          </div>
           <div className="flex items-start justify-between">
             <div className="flex-1">
               <div className="flex items-center gap-3 mb-3">
