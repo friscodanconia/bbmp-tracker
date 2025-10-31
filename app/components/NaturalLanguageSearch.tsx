@@ -31,9 +31,19 @@ export default function NaturalLanguageSearch() {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [messages]);
 
-  // Focus input on mount
+  // Focus input on mount without scrolling the page (prevents jump on tab switch)
   useEffect(() => {
-    inputRef.current?.focus();
+    if (inputRef.current && typeof inputRef.current.focus === 'function') {
+      try {
+        // Some browsers support preventScroll option
+        // @ts-ignore - older TS lib may not have the option typed
+        inputRef.current.focus({ preventScroll: true });
+      } catch {
+        const { scrollX, scrollY } = window;
+        inputRef.current.focus();
+        window.scrollTo(scrollX, scrollY);
+      }
+    }
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {

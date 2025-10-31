@@ -25,7 +25,7 @@ export default async function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
           <div className="flex items-center justify-between">
             <div className="text-center flex-1">
-              <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Your City, Your Money, Your Voice</h1>
+              <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Namma City: Your Money, Your Voice</h1>
               <p className="mt-2 text-lg text-gray-600">Your guide to public works and civic improvements</p>
             </div>
             <div className="hidden md:flex items-center gap-4 absolute right-8">
