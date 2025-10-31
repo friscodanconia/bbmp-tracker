@@ -10,7 +10,7 @@ interface AnimatedCounterProps {
   prefix?: string;
   suffix?: string;
   className?: string;
-  formatter?: (value: number) => string;
+  formatType?: 'currency' | 'number' | 'percentage';
 }
 
 export function AnimatedCounter({
@@ -20,7 +20,7 @@ export function AnimatedCounter({
   prefix = '',
   suffix = '',
   className = '',
-  formatter,
+  formatType = 'number',
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-100px' });
@@ -42,8 +42,8 @@ export function AnimatedCounter({
   }, [isInView, value, spring, decimals]);
 
   const formatValue = (val: number) => {
-    if (formatter) {
-      return formatter(val);
+    if (formatType === 'currency') {
+      return `${prefix}${Math.round(val).toLocaleString('en-IN')}${suffix}`;
     }
     return `${prefix}${val.toLocaleString('en-IN', { maximumFractionDigits: decimals })}${suffix}`;
   };

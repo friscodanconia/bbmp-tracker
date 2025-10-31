@@ -6,7 +6,7 @@ import { AnimatedCounter } from '@/app/components/AnimatedCounter';
 async function getStats() {
   try {
     const res = await fetch(`${getApiBaseUrl()}/api/stats`, {
-      cache: 'no-store',
+      next: { revalidate: 3600 }, // Revalidate every hour
     });
     if (!res.ok) return null;
     return res.json();
@@ -89,7 +89,7 @@ export default async function Home() {
                   decimals={0}
                   prefix="₹"
                   suffix=" Cr"
-                  formatter={(val) => `₹${Math.round(val).toLocaleString('en-IN')} Cr`}
+                  formatType="currency"
                   className="inline-block"
                 />
               </p>
