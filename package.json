@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
+    "lint": "next lint",
     "qa-check": "python3 scripts/test_popular_searches.py",
     "qa-full": "python3 scripts/comprehensive_search_qa.py",
     "qa-build": "python3 scripts/comprehensive_search_qa.py && npm run build"

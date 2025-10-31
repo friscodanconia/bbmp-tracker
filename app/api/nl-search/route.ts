@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientKey, rateLimit } from '@/lib/rate-limit';
 import { GoogleGenerativeAI } from '@google/generative-ai';
 import { db } from '@/lib/db';
 import { wards, workOrders } from '@/drizzle/schema';
@@ -22,6 +23,16 @@ interface QueryIntent {
 
 export async function POST(request: NextRequest) {
   try {
+    // Rate limit: 10 req/min per IP for AI search
+    const key = getClientKey(request, 'nl-search');
+    const rl = rateLimit(key, { windowMs: 60_000, max: 10, keyPrefix: 'nl-search' });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: 'Too many AI queries. Please wait a moment.' },
+        { status: 429, headers: { 'Retry-After': Math.ceil(rl.resetMs / 1000).toString() } }
+      );
+    }
+
     if (!genAI) {
       return NextResponse.json(
         { error: 'Gemini API is not configured. Please add GEMINI_API_KEY to your environment.' },

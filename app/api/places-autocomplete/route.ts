@@ -1,7 +1,18 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { getClientKey, rateLimit } from '@/lib/rate-limit';
 
 export async function GET(request: NextRequest) {
   try {
+    // Rate limit: 30 req/min per IP for autocomplete
+    const key = getClientKey(request, 'autocomplete');
+    const rl = rateLimit(key, { windowMs: 60_000, max: 30, keyPrefix: 'autocomplete' });
+    if (!rl.allowed) {
+      return NextResponse.json(
+        { error: 'Too many requests, slow down.' },
+        { status: 429, headers: { 'Retry-After': Math.ceil(rl.resetMs / 1000).toString() } }
+      );
+    }
+
     const searchParams = request.nextUrl.searchParams;
     const input = searchParams.get('input');
 
