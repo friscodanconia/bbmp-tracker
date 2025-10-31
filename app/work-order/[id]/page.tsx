@@ -158,7 +158,11 @@ export default async function WorkOrderPage({ params }: { params: Promise<{ id: 
                 <div>
                   <dt className="text-sm font-medium text-gray-500">Sanctioned Amount</dt>
                   <dd className="mt-1 text-lg font-bold text-gray-900">
-                    ₹{(Number(workOrder.sanctionedAmount) / 100000).toFixed(2)} Lakhs
+                    {new Intl.NumberFormat('en-IN', {
+                      style: 'currency',
+                      currency: 'INR',
+                      maximumFractionDigits: 0,
+                    }).format(Number(workOrder.sanctionedAmount))}
                   </dd>
                 </div>
                 {workOrder.paymentStatus && (

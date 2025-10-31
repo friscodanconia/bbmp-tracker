@@ -53,8 +53,8 @@ export function FeaturedProjectsCarousel({
     }).format(amount);
   };
 
-  const cleanDescription = (description: string): string => {
-    if (!description) return '';
+  const cleanDescription = (description: string, category?: string): string => {
+    if (!description) return category ? `${category} Work Order` : 'Work Order';
     
     // Remove HTML tags
     let cleaned = description.replace(/<[^>]*>/g, '');
@@ -74,6 +74,11 @@ export function FeaturedProjectsCarousel({
     // Trim whitespace
     cleaned = cleaned.trim();
     
+    // If after cleaning we have nothing meaningful, use category or fallback
+    if (!cleaned || cleaned.length < 3) {
+      return category ? `${category} Work Order` : 'Work Order';
+    }
+    
     // Capitalize first letter
     if (cleaned.length > 0) {
       cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
@@ -84,7 +89,7 @@ export function FeaturedProjectsCarousel({
       cleaned = cleaned.substring(0, 120).trim() + '...';
     }
     
-    return cleaned || description; // Fallback to original if cleaning removed everything
+    return cleaned;
   };
 
   return (
@@ -127,7 +132,7 @@ export function FeaturedProjectsCarousel({
                     </span>
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900 mb-4 line-clamp-3">
-                    {cleanDescription(currentProject.description)}
+                    {cleanDescription(currentProject.description, currentProject.category)}
                   </h3>
                   <div className="space-y-3 mb-6">
                     <div className="flex items-center gap-2">
