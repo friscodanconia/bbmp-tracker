@@ -53,6 +53,40 @@ export function FeaturedProjectsCarousel({
     }).format(amount);
   };
 
+  const cleanDescription = (description: string): string => {
+    if (!description) return '';
+    
+    // Remove HTML tags
+    let cleaned = description.replace(/<[^>]*>/g, '');
+    
+    // Remove work order numbers/IDs at the start (e.g., "WO12345:", "12345-", etc.)
+    cleaned = cleaned.replace(/^[\d\s\-WO:\/]+/i, '');
+    
+    // If description contains colons or dashes, extract text after them
+    const colonMatch = cleaned.match(/[:–-]\s*(.+)/);
+    if (colonMatch) {
+      cleaned = colonMatch[1];
+    }
+    
+    // Remove any remaining leading numbers or codes
+    cleaned = cleaned.replace(/^[\d\s\-]+/, '');
+    
+    // Trim whitespace
+    cleaned = cleaned.trim();
+    
+    // Capitalize first letter
+    if (cleaned.length > 0) {
+      cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+    
+    // Limit length
+    if (cleaned.length > 120) {
+      cleaned = cleaned.substring(0, 120).trim() + '...';
+    }
+    
+    return cleaned || description; // Fallback to original if cleaning removed everything
+  };
+
   return (
     <div
       className="relative"
