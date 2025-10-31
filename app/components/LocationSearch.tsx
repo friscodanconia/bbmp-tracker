@@ -190,12 +190,6 @@ export function LocationSearch() {
     }
   };
 
-  const handleKeyPress = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
-  };
-
   const formatAmount = (amount: number) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
@@ -233,12 +227,20 @@ export function LocationSearch() {
               type="text"
               value={address}
               onChange={(e) => setAddress(e.target.value)}
-              onKeyPress={handleKeyPress}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  handleSearch();
+                }
+              }}
               onFocus={() => address.length >= 3 && predictions.length > 0 && setShowAutocomplete(true)}
               placeholder="e.g., Koramangala, Indiranagar, 560034, Mantri Classic..."
               className="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
               disabled={isLoading}
               autoComplete="off"
+              autoCapitalize="off"
+              autoCorrect="off"
+              spellCheck="false"
+              style={{ WebkitAppearance: 'none' }}
             />
             
             {/* Autocomplete Dropdown */}
