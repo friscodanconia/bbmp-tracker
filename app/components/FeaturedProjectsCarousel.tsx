@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { StreetViewThumbnail } from './StreetView';
 import { CategoryIconBadge } from './CategoryIcons';
+import { cleanDescription } from '@/lib/description-utils';
 
 interface FeaturedProject {
   workOrderId: string;
@@ -51,45 +52,6 @@ export function FeaturedProjectsCarousel({
       currency: 'INR',
       maximumFractionDigits: 0,
     }).format(amount);
-  };
-
-  const cleanDescription = (description: string, category?: string): string => {
-    if (!description) return category ? `${category} Work Order` : 'Work Order';
-    
-    // Remove HTML tags
-    let cleaned = description.replace(/<[^>]*>/g, '');
-    
-    // Remove work order numbers/IDs at the start (e.g., "WO12345:", "12345-", etc.)
-    cleaned = cleaned.replace(/^[\d\s\-WO:\/]+/i, '');
-    
-    // If description contains colons or dashes, extract text after them
-    const colonMatch = cleaned.match(/[:–-]\s*(.+)/);
-    if (colonMatch) {
-      cleaned = colonMatch[1];
-    }
-    
-    // Remove any remaining leading numbers or codes
-    cleaned = cleaned.replace(/^[\d\s\-]+/, '');
-    
-    // Trim whitespace
-    cleaned = cleaned.trim();
-    
-    // If after cleaning we have nothing meaningful, use category or fallback
-    if (!cleaned || cleaned.length < 3) {
-      return category ? `${category} Work Order` : 'Work Order';
-    }
-    
-    // Capitalize first letter
-    if (cleaned.length > 0) {
-      cleaned = cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
-    }
-    
-    // Limit length
-    if (cleaned.length > 120) {
-      cleaned = cleaned.substring(0, 120).trim() + '...';
-    }
-    
-    return cleaned;
   };
 
   return (
