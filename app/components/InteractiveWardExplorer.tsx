@@ -24,7 +24,7 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
   useEffect(() => {
     async function fetchWards() {
       try {
-        const res = await fetch(`${getApiBaseUrl()}/api/wards?limit=30&sort_by=total_spending&sort_order=desc`);
+        const res = await fetch(`${getApiBaseUrl()}/api/wards?limit=5&sort_by=total_spending&sort_order=desc`);
         if (res.ok) {
           const data = await res.json();
           setWards(data.wards || []);
@@ -43,9 +43,9 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
       <div className={`bg-white rounded-xl shadow-lg border border-gray-200 p-6 ${className}`}>
         <div className="animate-pulse space-y-4">
           <div className="h-6 bg-gray-200 rounded w-1/3"></div>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-24 bg-gray-200 rounded"></div>
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+            {[1, 2, 3, 4, 5].map((i) => (
+              <div key={i} className={`h-24 bg-gray-200 rounded ${i === 5 ? 'hidden md:block' : ''}`}></div>
             ))}
           </div>
         </div>
@@ -88,9 +88,10 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
         </Link>
       </div>
       
-      <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3">
-        {wards.slice(0, 15).map((ward, index) => {
-          const gradient = gradients[index % gradients.length];
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+        {wards.slice(0, 5).map((ward, index) => {
+          // Hide 5th ward on mobile (show only 4)
+          const isMobileHidden = index === 4;
           return (
             <motion.div
               key={ward.wardUid}
@@ -99,10 +100,11 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
               transition={{ delay: index * 0.05 }}
               whileHover={{ scale: 1.05, y: -4 }}
               whileTap={{ scale: 0.95 }}
+              className={isMobileHidden ? 'hidden md:block' : ''}
             >
               <Link href={`/ward/${ward.wardUid}`}>
                 <div
-                  className={`bg-gradient-to-br ${gradient} text-white rounded-lg p-4 cursor-pointer transition-shadow hover:shadow-xl h-full flex flex-col justify-between`}
+                  className={`bg-gradient-to-br ${gradients[index % gradients.length]} text-white rounded-lg p-4 cursor-pointer transition-shadow hover:shadow-xl h-full flex flex-col justify-between`}
                   onMouseEnter={() => setSelectedWard(ward.wardUid)}
                   onMouseLeave={() => setSelectedWard(null)}
                 >
