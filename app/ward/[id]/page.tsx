@@ -84,7 +84,7 @@ export default async function WardPage({
               </svg>
               Back to All Wards
             </Link>
-            <HomeButton variant="both" className="text-blue-100 hover:text-white" />
+            <HomeButton variant="both" className="text-white hover:text-blue-100 font-bold" />
           </div>
           <div className="flex items-start gap-4">
             <div className="flex-1">
