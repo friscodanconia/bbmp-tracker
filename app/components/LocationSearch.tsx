@@ -234,7 +234,7 @@ export function LocationSearch() {
               }}
               onFocus={() => address.length >= 3 && predictions.length > 0 && setShowAutocomplete(true)}
               placeholder="e.g., Koramangala, Indiranagar, 560034, Mantri Classic..."
-              className="w-full pl-12 pr-4 py-4 text-lg border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+              className="w-full pl-12 pr-4 py-4 text-lg text-gray-900 border-2 border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all placeholder:text-gray-400"
               disabled={isLoading}
               autoComplete="off"
               autoCapitalize="off"
