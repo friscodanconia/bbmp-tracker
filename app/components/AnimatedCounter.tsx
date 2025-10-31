@@ -23,23 +23,37 @@ export function AnimatedCounter({
   formatType = 'number',
 }: AnimatedCounterProps) {
   const ref = useRef<HTMLSpanElement>(null);
-  const isInView = useInView(ref, { once: true, margin: '-100px' });
-  const [displayValue, setDisplayValue] = useState(0);
+  const isInView = useInView(ref, { once: true, margin: '0px' });
+  // Always initialize with the actual value to ensure it's visible
+  const [displayValue, setDisplayValue] = useState(value);
 
-  const spring = useSpring(0, {
+  const spring = useSpring(value, {
     damping: 30,
     stiffness: 100,
   });
 
   useEffect(() => {
+    // If in view, animate from 0 to value
     if (isInView) {
-      spring.set(value);
+      setDisplayValue(0);
+      spring.set(0);
+      setTimeout(() => {
+        spring.set(value);
+      }, 50);
+      
       const unsubscribe = spring.on('change', (latest) => {
         setDisplayValue(Number(latest.toFixed(decimals)));
       });
       return () => unsubscribe();
     }
   }, [isInView, value, spring, decimals]);
+
+  // Update displayValue when value prop changes
+  useEffect(() => {
+    if (!isInView) {
+      setDisplayValue(value);
+    }
+  }, [value, isInView]);
 
   const formatValue = (val: number) => {
     if (formatType === 'currency') {
@@ -53,11 +67,10 @@ export function AnimatedCounter({
       ref={ref}
       className={className}
       initial={{ opacity: 0, scale: 0.5 }}
-      animate={isInView ? { opacity: 1, scale: 1 } : {}}
+      animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3 }}
     >
       {formatValue(displayValue)}
     </motion.span>
   );
 }
-
