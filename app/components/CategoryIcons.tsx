@@ -139,13 +139,13 @@ export function CategoryIconBadge({
 
   return (
     <div className={`inline-flex items-center gap-2 ${className}`}>
-      <div className={`${config.bgColor} ${config.color} ${sizeClasses[size]} rounded-lg flex items-center justify-center flex-shrink-0`}>
+      <div className={`${config.bgColor} ${config.color} ${sizeClasses[size]} rounded-lg flex items-center justify-center flex-shrink-0 shadow-md`}>
         <div className={iconSizeClasses[size]}>
           {config.icon}
         </div>
       </div>
       {showText && (
-        <span className={`font-medium text-gray-900 ${sizeClasses[size]}`}>
+        <span className={`font-semibold text-white ${sizeClasses[size]} px-3 py-1.5 rounded-lg bg-black/70 backdrop-blur-sm shadow-md`}>
           {category}
         </span>
       )}
