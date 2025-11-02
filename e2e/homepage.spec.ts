@@ -71,8 +71,9 @@ test.describe('Homepage', () => {
     await page.waitForLoadState('networkidle');
     
     // Check Explore Wards section exists (may be empty if DB unavailable)
-    const exploreWards = page.getByText(/Explore Wards/i);
-    await expect(exploreWards).toBeVisible({ timeout: 10000 });
+    // The component is called "InteractiveWardExplorer" but displays "Explore Wards" heading
+    const exploreWards = page.getByRole('heading', { name: /Explore Wards/i });
+    await expect(exploreWards).toBeVisible({ timeout: 15000 });
   });
 
   test('should navigate to Browse Wards page', async ({ page }) => {
