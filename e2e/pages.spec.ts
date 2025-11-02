@@ -6,20 +6,32 @@ test.describe('Work Order Detail Page', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     
+    // Wait for Featured Projects section to load
+    await expect(page.getByText(/Featured Projects/i)).toBeVisible({ timeout: 15000 });
+    
+    // Wait a bit more for carousel to render
+    await page.waitForTimeout(2000);
+    
     // Wait for featured projects to load (may be empty if DB unavailable)
     const projectLinks = page.locator('a[href*="/work-order/"]');
     const count = await projectLinks.count();
     
     if (count > 0) {
       const firstProject = projectLinks.first();
-      await firstProject.click();
+      await expect(firstProject).toBeVisible({ timeout: 10000 });
+      
+      // Navigate and wait for URL change
+      await Promise.all([
+        page.waitForURL(/.*\/work-order\/\w+/, { timeout: 15000 }),
+        firstProject.click(),
+      ]);
       
       // Check we're on work order detail page
       await expect(page).toHaveURL(/.*\/work-order\/\w+/, { timeout: 10000 });
       
       // Check main heading exists
       const heading = page.locator('h1').first();
-      await expect(heading).toBeVisible({ timeout: 10000 });
+      await expect(heading).toBeVisible({ timeout: 15000 });
     } else {
       test.skip();
     }
@@ -74,17 +86,35 @@ test.describe('Work Order Detail Page', () => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
     
+    // Wait for Featured Projects section
+    await expect(page.getByText(/Featured Projects/i)).toBeVisible({ timeout: 15000 });
+    await page.waitForTimeout(2000);
+    
     const projectLinks = page.locator('a[href*="/work-order/"]');
     const count = await projectLinks.count();
     
     if (count > 0) {
       const firstProject = projectLinks.first();
-      await firstProject.click();
+      await expect(firstProject).toBeVisible({ timeout: 10000 });
+      
+      // Navigate to work order page
+      await Promise.all([
+        page.waitForURL(/.*\/work-order\/\w+/, { timeout: 15000 }),
+        firstProject.click(),
+      ]);
+      
+      // Wait for page to load
+      await page.waitForLoadState('networkidle');
       
       // Click Home button
       const homeButton = page.getByRole('link', { name: /Namma City/i });
-      await expect(homeButton).toBeVisible({ timeout: 10000 });
-      await homeButton.click();
+      await expect(homeButton).toBeVisible({ timeout: 15000 });
+      
+      // Navigate back to home
+      await Promise.all([
+        page.waitForURL('/', { timeout: 10000 }),
+        homeButton.click(),
+      ]);
       
       // Should be back on homepage
       await expect(page).toHaveURL('/', { timeout: 10000 });
@@ -99,19 +129,34 @@ test.describe('Ward Detail Page', () => {
     await page.goto('/wards');
     await page.waitForLoadState('networkidle');
     
+    // Wait for page heading
+    await expect(page.getByRole('heading', { name: /All BBMP Wards/i })).toBeVisible({ timeout: 15000 });
+    
+    // Wait a bit more for data to load
+    await page.waitForTimeout(2000);
+    
     const wardLinks = page.locator('a[href*="/ward/"]');
     const count = await wardLinks.count();
     
     if (count > 0) {
       const firstWard = wardLinks.first();
-      await firstWard.click();
+      await expect(firstWard).toBeVisible({ timeout: 10000 });
+      
+      // Navigate and wait for URL change
+      await Promise.all([
+        page.waitForURL(/.*\/ward\/\w+/, { timeout: 15000 }),
+        firstWard.click(),
+      ]);
       
       // Check we're on ward detail page
       await expect(page).toHaveURL(/.*\/ward\/\w+/, { timeout: 10000 });
       
+      // Wait for page to load
+      await page.waitForLoadState('networkidle');
+      
       // Check ward name heading exists
       const heading = page.locator('h1').first();
-      await expect(heading).toBeVisible({ timeout: 10000 });
+      await expect(heading).toBeVisible({ timeout: 15000 });
     } else {
       test.skip();
     }

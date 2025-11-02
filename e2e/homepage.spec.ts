@@ -13,16 +13,18 @@ test.describe('Homepage', () => {
     // Check search section is visible
     await expect(page.getByText(/Quick Search/i).first()).toBeVisible({ timeout: 10000 });
     
-    // Check stats cards are visible (may not load if DB unavailable)
-    const workOrdersText = page.getByText(/Work Orders/i);
-    const totalSpendingText = page.getByText(/Total Spending/i);
+    // Check stats cards are visible - use more specific selector
+    // Look for the stats cards in the Platform Overview section
+    const platformOverview = page.getByRole('heading', { name: /Platform Overview/i });
+    await expect(platformOverview).toBeVisible({ timeout: 15000 });
     
-    // Check if these exist (they might not if DB is unavailable)
-    const workOrdersVisible = await workOrdersText.isVisible().catch(() => false);
-    const spendingVisible = await totalSpendingText.isVisible().catch(() => false);
+    // Check stats cards exist - they're in cards with gradient backgrounds
+    // Look for Work Orders card which has specific text and styling
+    const workOrdersCard = page.locator('div:has-text("Work Orders")').filter({ has: page.locator('h3:has-text("Work Orders")') }).first();
+    const totalSpendingCard = page.locator('div:has-text("Total Spending")').filter({ has: page.locator('h3:has-text("Total Spending")') }).first();
     
-    // At least one should be visible if page loaded correctly
-    expect(workOrdersVisible || spendingVisible).toBeTruthy();
+    // Wait for at least one stats card to be visible
+    await expect(workOrdersCard.or(totalSpendingCard)).toBeVisible({ timeout: 15000 });
   });
 
   test('should display Quick Search as default tab', async ({ page }) => {
@@ -75,26 +77,40 @@ test.describe('Homepage', () => {
 
   test('should navigate to Browse Wards page', async ({ page }) => {
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
     
-    // Click Browse Wards link
-    const browseWardsLink = page.getByRole('link', { name: /Browse Wards/i });
-    await browseWardsLink.click();
+    // Click Browse Wards link - use first() to avoid ambiguity
+    const browseWardsLink = page.getByRole('link', { name: /Browse Wards/i }).first();
+    await expect(browseWardsLink).toBeVisible({ timeout: 10000 });
+    
+    // Navigate and wait for URL change
+    await Promise.all([
+      page.waitForURL(/.*\/wards/, { timeout: 10000 }),
+      browseWardsLink.click(),
+    ]);
     
     // Check we're on wards page
     await expect(page).toHaveURL(/.*\/wards/);
-    await expect(page.getByRole('heading', { name: /All BBMP Wards/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /All BBMP Wards/i })).toBeVisible({ timeout: 10000 });
   });
 
   test('should navigate to How It Works page', async ({ page }) => {
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
     
-    // Click How It Works link
-    const howItWorksLink = page.getByRole('link', { name: /How It Works/i });
-    await howItWorksLink.click();
+    // Click How It Works link - use first() to avoid ambiguity (header vs footer)
+    const howItWorksLink = page.getByRole('link', { name: /How It Works/i }).first();
+    await expect(howItWorksLink).toBeVisible({ timeout: 10000 });
+    
+    // Navigate and wait for URL change
+    await Promise.all([
+      page.waitForURL(/.*\/how-it-works/, { timeout: 10000 }),
+      howItWorksLink.click(),
+    ]);
     
     // Check we're on how-it-works page
     await expect(page).toHaveURL(/.*\/how-it-works/);
-    await expect(page.getByRole('heading', { name: /How It Works/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /How It Works/i })).toBeVisible({ timeout: 10000 });
   });
 });
 
@@ -149,6 +165,12 @@ test.describe('Wards Page', () => {
     await page.goto('/wards');
     await page.waitForLoadState('networkidle');
     
+    // Wait for page heading first
+    await expect(page.getByRole('heading', { name: /All BBMP Wards/i })).toBeVisible({ timeout: 15000 });
+    
+    // Wait a bit more for data to load
+    await page.waitForTimeout(2000);
+    
     // Wait for wards to load (may be empty if DB unavailable)
     const wardLinks = page.locator('a[href*="/ward/"]');
     
@@ -161,6 +183,8 @@ test.describe('Wards Page', () => {
       const heading = page.getByRole('heading', { name: /All BBMP Wards/i });
       await expect(heading).toBeVisible();
     } else {
+      // Wait for at least one ward link to be visible
+      await expect(wardLinks.first()).toBeVisible({ timeout: 10000 });
       expect(count).toBeGreaterThan(0);
     }
   });
@@ -169,6 +193,12 @@ test.describe('Wards Page', () => {
     await page.goto('/wards');
     await page.waitForLoadState('networkidle');
     
+    // Wait for page heading
+    await expect(page.getByRole('heading', { name: /All BBMP Wards/i })).toBeVisible({ timeout: 15000 });
+    
+    // Wait a bit more for data to load
+    await page.waitForTimeout(2000);
+    
     // Wait for wards to load
     const wardLinks = page.locator('a[href*="/ward/"]');
     const count = await wardLinks.count();
@@ -176,7 +206,13 @@ test.describe('Wards Page', () => {
     // Only test navigation if wards exist
     if (count > 0) {
       const firstWard = wardLinks.first();
-      await firstWard.click();
+      await expect(firstWard).toBeVisible({ timeout: 10000 });
+      
+      // Navigate and wait for URL change
+      await Promise.all([
+        page.waitForURL(/.*\/ward\/\w+/, { timeout: 15000 }),
+        firstWard.click(),
+      ]);
       
       // Check we're on ward detail page
       await expect(page).toHaveURL(/.*\/ward\/\w+/);
@@ -202,12 +238,18 @@ test.describe('Responsive Design', () => {
   test('should display correctly on tablet viewport', async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 }); // iPad
     await page.goto('/');
+    await page.waitForLoadState('networkidle');
     
     // Check layout is responsive
-    await expect(page.getByRole('heading', { name: /Namma City/i })).toBeVisible();
+    await expect(page.getByRole('heading', { name: /Namma City/i })).toBeVisible({ timeout: 10000 });
     
-    // Check stats cards are visible
-    await expect(page.getByText(/Work Orders/i)).toBeVisible();
+    // Check stats cards are visible - use Platform Overview section for specificity
+    const platformOverview = page.getByRole('heading', { name: /Platform Overview/i });
+    await expect(platformOverview).toBeVisible({ timeout: 15000 });
+    
+    // Check stats cards exist - look for the h3 headings within the cards
+    const workOrdersCard = page.locator('h3:has-text("Work Orders")').first();
+    await expect(workOrdersCard).toBeVisible({ timeout: 15000 });
   });
 
   test('should display correctly on desktop viewport', async ({ page }) => {
