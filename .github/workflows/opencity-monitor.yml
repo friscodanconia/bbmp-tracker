@@ -9,10 +9,15 @@ on:
 jobs:
   check-for-new-data:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Allow writing to repository
+      issues: write    # Allow creating issues
     
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Set up Python
         uses: actions/setup-python@v4
@@ -170,7 +175,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add data/known_opencity_datasets.json
           git commit -m "🤖 Update OpenCity dataset tracking [skip ci]" || echo "No changes to commit"
-          git push || echo "Nothing to push"
+          git push origin HEAD:${{ github.ref }} || echo "Nothing to push"
 
       - name: Create Issue for New Data
         if: steps.check_data.outputs.new_data_found == 'true'
