@@ -4,7 +4,6 @@ import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Link from 'next/link';
 import { StreetViewThumbnail } from './StreetView';
-import { CategoryIconBadge } from './CategoryIcons';
 import { cleanDescription } from '@/lib/description-utils';
 
 interface FeaturedProject {
@@ -60,63 +59,73 @@ export function FeaturedProjectsCarousel({
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
-      <div className="bg-white rounded-2xl shadow-xl border border-gray-200 overflow-hidden">
+      <div className="bg-paper border border-border rounded-xl overflow-hidden shadow-sm">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentIndex}
-            initial={{ opacity: 0, x: 100 }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: -100 }}
-            transition={{ duration: 0.3 }}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.4 }}
           >
             <Link href={`/work-order/${currentProject.workOrderId}`}>
-              <div className="grid md:grid-cols-[0.9fr,1.1fr] gap-0">
+              <div className="grid md:grid-cols-[1fr,1fr] gap-0">
                 {/* Image Section */}
                 {currentProject.locationLat && currentProject.locationLng && (
-                  <div className="relative h-64 md:h-[400px] md:max-h-[400px]">
+                  <div className="relative h-64 md:h-[450px] border-b md:border-b-0 md:border-r border-border group overflow-hidden">
                     <StreetViewThumbnail
                       lat={currentProject.locationLat}
                       lng={currentProject.locationLng}
                       size="large"
-                      className="h-full w-full object-cover"
+                      className="h-full w-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
                     />
-                    <div className="absolute top-4 left-4">
-                      <CategoryIconBadge category={currentProject.category} size="md" />
+                    <div className="absolute top-4 left-4 bg-canvas/90 backdrop-blur px-3 py-1 border border-border rounded-full">
+                      <span className="text-xs font-mono font-bold text-ink uppercase tracking-wider">
+                         {currentProject.category}
+                      </span>
                     </div>
                   </div>
                 )}
 
                 {/* Content Section */}
-                <div className="p-6 md:p-8 flex flex-col justify-center min-h-[300px]">
-                  <div className="mb-4">
-                    <span className="text-xs font-mono text-gray-500 bg-gray-100 px-2 py-1 rounded">
-                      #{currentProject.workOrderNumber}
-                    </span>
-                  </div>
-                  <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-4 line-clamp-3">
-                    {cleanDescription(currentProject.description, currentProject.category)}
-                  </h3>
-                  <div className="space-y-3 mb-6">
-                    <div className="flex items-center gap-2">
-                      <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                      </svg>
-                      <span className="text-lg font-bold text-gray-900">
-                        {formatAmount(currentProject.sanctionedAmount)}
-                      </span>
+                <div className="p-8 md:p-12 flex flex-col justify-between min-h-[300px] bg-canvas/50">
+                  <div>
+                    <div className="mb-6 flex items-center gap-3">
+                       <div className="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                       <span className="text-xs font-mono text-ink-light uppercase tracking-widest">
+                         Live Project
+                       </span>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <svg className="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
-                      </svg>
-                      <span className="text-gray-600">Ward {currentProject.wardNumberNew}</span>
+                    
+                    <h3 className="text-2xl md:text-3xl font-display font-medium text-ink mb-6 leading-tight line-clamp-4">
+                      {cleanDescription(currentProject.description, currentProject.category)}
+                    </h3>
+                    
+                    <div className="flex flex-col gap-4 mb-8">
+                      <div className="flex justify-between items-center py-3 border-b border-border/50">
+                         <span className="text-sm text-ink-light font-sans">Budget Allocation</span>
+                         <span className="text-xl font-mono font-medium text-ink">
+                           {formatAmount(currentProject.sanctionedAmount)}
+                         </span>
+                      </div>
+                      <div className="flex justify-between items-center py-3 border-b border-border/50">
+                         <span className="text-sm text-ink-light font-sans">Location</span>
+                         <span className="text-sm font-mono text-ink">
+                           Ward {currentProject.wardNumberNew}
+                         </span>
+                      </div>
+                      <div className="flex justify-between items-center py-3 border-b border-border/50">
+                         <span className="text-sm text-ink-light font-sans">Reference ID</span>
+                         <span className="text-xs font-mono text-ink-light">
+                           #{currentProject.workOrderNumber}
+                         </span>
+                      </div>
                     </div>
                   </div>
-                  <div className="text-blue-600 font-semibold flex items-center gap-2 group">
-                    View Details
-                    <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                    </svg>
+
+                  <div className="flex items-center gap-2 text-accent font-mono text-sm uppercase tracking-wider group">
+                    <span>View Ledger Entry</span>
+                    <span className="group-hover:translate-x-2 transition-transform duration-300">→</span>
                   </div>
                 </div>
               </div>
@@ -126,15 +135,18 @@ export function FeaturedProjectsCarousel({
 
         {/* Navigation Dots */}
         {projects.length > 1 && (
-          <div className="absolute bottom-4 right-4 flex gap-2">
+          <div className="absolute bottom-6 right-6 md:left-6 md:right-auto flex gap-2 z-10">
             {projects.map((_, index) => (
               <button
                 key={index}
-                onClick={() => setCurrentIndex(index)}
-                className={`h-2 rounded-full transition-all ${
+                onClick={(e) => {
+                  e.preventDefault();
+                  setCurrentIndex(index);
+                }}
+                className={`h-1.5 transition-all duration-300 rounded-full ${
                   index === currentIndex
-                    ? 'bg-white w-8'
-                    : 'bg-white/50 w-2 hover:bg-white/75'
+                    ? 'bg-accent w-8'
+                    : 'bg-border w-2 hover:bg-ink-light'
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
               />
@@ -145,4 +157,3 @@ export function FeaturedProjectsCarousel({
     </div>
   );
 }
-

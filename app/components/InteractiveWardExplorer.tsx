@@ -40,12 +40,12 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
 
   if (isLoading) {
     return (
-      <div className={`bg-white rounded-xl shadow-lg border border-gray-200 p-6 ${className}`}>
+      <div className={`bg-canvas p-6 ${className}`}>
         <div className="animate-pulse space-y-4">
-          <div className="h-6 bg-gray-200 rounded w-1/3"></div>
+          <div className="h-6 bg-paper rounded w-1/3"></div>
           <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
             {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className={`h-24 bg-gray-200 rounded ${i === 5 ? 'hidden md:block' : ''}`}></div>
+              <div key={i} className={`h-24 bg-paper rounded ${i === 5 ? 'hidden md:block' : ''}`}></div>
             ))}
           </div>
         </div>
@@ -57,16 +57,6 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
     return null;
   }
 
-  // Color gradients for visual variety
-  const gradients = [
-    'from-blue-500 to-blue-600',
-    'from-green-500 to-green-600',
-    'from-purple-500 to-purple-600',
-    'from-orange-500 to-orange-600',
-    'from-indigo-500 to-indigo-600',
-    'from-pink-500 to-pink-600',
-  ];
-
   const formatSpending = (amount?: number) => {
     if (!amount) return 'N/A';
     const cr = amount / 10000000;
@@ -74,23 +64,9 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
   };
 
   return (
-    <div className={`bg-white rounded-xl shadow-lg border border-gray-200 p-6 ${className}`}>
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-2xl font-bold text-gray-900">Explore Wards</h3>
-        <Link 
-          href="/wards" 
-          className="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1"
-        >
-          View All
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </Link>
-      </div>
-      
-      <div className="grid grid-cols-2 md:grid-cols-5 gap-3">
+    <div className={`bg-paper border border-border p-8 ${className}`}>
+      <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         {wards.slice(0, 5).map((ward, index) => {
-          // Hide 5th ward on mobile (show only 4)
           const isMobileHidden = index === 4;
           return (
             <motion.div
@@ -98,24 +74,28 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: index * 0.05 }}
-              whileHover={{ scale: 1.05, y: -4 }}
-              whileTap={{ scale: 0.95 }}
+              whileHover={{ scale: 1.02, y: -2 }}
+              whileTap={{ scale: 0.98 }}
               className={isMobileHidden ? 'hidden md:block' : ''}
             >
               <Link href={`/ward/${ward.wardUid}`}>
                 <div
-                  className={`bg-gradient-to-br ${gradients[index % gradients.length]} text-white rounded-lg p-4 cursor-pointer transition-shadow hover:shadow-xl h-full flex flex-col justify-between`}
+                  className="bg-canvas border border-border hover:border-accent hover:shadow-md transition-all duration-300 p-4 h-full flex flex-col justify-between group relative overflow-hidden"
                   onMouseEnter={() => setSelectedWard(ward.wardUid)}
                   onMouseLeave={() => setSelectedWard(null)}
                 >
+                  <div className="absolute top-0 right-0 w-12 h-12 bg-accent/5 rounded-bl-full -mr-2 -mt-2 transition-transform group-hover:scale-150"></div>
+                  
                   <div>
-                    <div className="text-2xl font-bold mb-1">{ward.wardNumberNew}</div>
-                    <div className="text-xs opacity-90 line-clamp-2 mb-2">
+                    <div className="text-3xl font-display font-bold mb-1 text-ink group-hover:text-accent transition-colors">
+                      {ward.wardNumberNew}
+                    </div>
+                    <div className="text-xs font-sans text-ink-light uppercase tracking-wider line-clamp-2 mb-3">
                       {ward.wardNameOfficial}
                     </div>
                   </div>
                   {ward.totalSpending && (
-                    <div className="text-xs opacity-90 mt-2 pt-2 border-t border-white/20">
+                    <div className="text-sm font-mono text-ink border-t border-border pt-2 mt-2">
                       {formatSpending(ward.totalSpending)}
                     </div>
                   )}
@@ -126,15 +106,13 @@ export function InteractiveWardExplorer({ className = '' }: InteractiveWardExplo
         })}
       </div>
 
-      <div className="mt-6 text-center">
+      <div className="mt-8 text-center border-t border-border/50 pt-6">
         <Link
           href="/wards"
-          className="inline-flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-sm"
+          className="inline-flex items-center gap-2 text-ink hover:text-accent font-mono text-xs uppercase tracking-widest transition-colors"
         >
-          Browse all 243 wards
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-          </svg>
+          View Full Map Registry
+          <span className="text-lg leading-none">→</span>
         </Link>
       </div>
     </div>

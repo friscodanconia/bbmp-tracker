@@ -2,74 +2,109 @@
 @plugin "@tailwindcss/typography";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Paper & Ink Theme */
+  --canvas: #F5F0E6;
+  --ink: #1A1A1A;
+  --ink-light: #4A4A4A;
+  --paper: #F0E8DC;
+  --paper-hover: #E8DDCE;
+  --border: #DBCDB5;
+  
+  /* Accents - International Orange & Civic Blue */
+  --accent: #FF4F00; 
+  --accent-dim: #FFF0E5;
+  --highlight: #0057FF;
+  --highlight-dim: #E5F0FF;
+
+  /* Status */
+  --success: #00A86B;
+  --warning: #FFB800;
+  --error: #FF3333;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-canvas: var(--canvas);
+  --color-ink: var(--ink);
+  --color-ink-light: var(--ink-light);
+  --color-paper: var(--paper);
+  --color-paper-hover: var(--paper-hover);
+  --color-border: var(--border);
+  
+  --color-accent: var(--accent);
+  --color-accent-dim: var(--accent-dim);
+  --color-highlight: var(--highlight);
+  --color-highlight-dim: var(--highlight-dim);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-error: var(--error);
+  
+  --font-display: var(--font-display), serif;
+  --font-sans: var(--font-sans), sans-serif;
+  --font-mono: var(--font-mono), monospace;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --animate-reveal: reveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  --animate-slide-up: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  
+  @keyframes reveal {
+    from { opacity: 0; transform: translateY(20px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  @keyframes slide-up {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
   }
 }
 
+/* Base Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
+  background: var(--canvas);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-image: radial-gradient(#E0D5C5 1px, transparent 1px);
+  background-size: 24px 24px;
 }
 
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+/* Typography Overrides */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-variation-settings: "SOFT" 50, "WONK" 1;
+  letter-spacing: -0.02em;
 }
 
-.animate-shimmer {
-  animation: shimmer 2s infinite;
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
 }
 
-/* Click feedback styles */
-a:active,
-button:active {
-  transform: scale(0.98);
-  transition: transform 0.1s ease;
+::-webkit-scrollbar-track {
+  background: var(--canvas);
 }
 
-/* Ensure smooth transitions for all interactive elements */
-a,
-button {
-  transition: transform 0.1s ease, opacity 0.2s ease;
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
 }
 
-a:active:not(:disabled),
-button:active:not(:disabled) {
-  opacity: 0.8;
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink-light);
 }
 
-/* Safari input fixes */
-input[type="text"],
-input[type="search"],
-textarea {
-  -webkit-appearance: none;
-  appearance: none;
-  -webkit-user-select: text;
-  user-select: text;
-  -webkit-tap-highlight-color: transparent;
+/* Selection */
+::selection {
+  background: var(--accent);
+  color: var(--canvas);
 }
 
-/* Ensure inputs are interactive in Safari */
-input:focus,
-textarea:focus {
-  outline: none;
-  -webkit-tap-highlight-color: transparent;
+/* Utilities */
+.text-balance {
+  text-wrap: balance;
 }
+
+/* Animations */
+.stagger-1 { animation-delay: 100ms; }
+.stagger-2 { animation-delay: 200ms; }
+.stagger-3 { animation-delay: 300ms; }
+.stagger-4 { animation-delay: 400ms; }

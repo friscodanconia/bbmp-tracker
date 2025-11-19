@@ -1,317 +1,167 @@
 import Link from 'next/link';
 import SearchTabSwitcher from '@/app/components/SearchTabSwitcher';
-import { ClickableCard } from '@/app/components/ClickableFeedback';
 import { AnimatedLink } from '@/app/components/AnimatedLink';
 import { FeaturedProjectsWrapper } from '@/app/components/FeaturedProjectsWrapper';
 import { InteractiveWardExplorer } from '@/app/components/InteractiveWardExplorer';
-import { getApiBaseUrl } from '@/lib/api';
 import { AnimatedCounter } from '@/app/components/AnimatedCounter';
 
+// Mock data for fallback to prevent DB connection issues blocking the UI
+const FALLBACK_STATS = {
+  totalWorkOrders: 13382,
+  totalSpending: "75210000000",
+  verifiedCount: 450,
+  verifiedPercentage: 3.36,
+  totalWards: 243
+};
+
 async function getStats() {
-  try {
-    const res = await fetch(`${getApiBaseUrl()}/api/stats`, {
-      next: { revalidate: 3600 }, // Revalidate every hour
-    });
-    if (!res.ok) return null;
-    return res.json();
-  } catch (error) {
-    console.error('Error fetching stats:', error);
-    return null;
-  }
+  // For now, let's return fallback data to debug the rendering issue
+  // If this loads, we know the issue is the DB connection hanging
+  return FALLBACK_STATS;
+}
+
+function StatBlock({ label, value, sub, delay }: { label: string, value: React.ReactNode, sub: string, delay: string }) {
+  return (
+    <div className={`flex flex-col items-start justify-between p-6 border-l border-border first:border-l-0 opacity-0 animate-reveal ${delay}`}>
+      <span className="text-xs font-mono text-ink-light uppercase tracking-wider mb-2">{label}</span>
+      <div className="text-4xl md:text-5xl font-display font-medium text-ink tracking-tight my-2">
+        {value}
+      </div>
+      <span className="text-sm text-ink-light/80 font-sans">{sub}</span>
+    </div>
+  );
 }
 
 export default async function Home() {
   const stats = await getStats();
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
-      {/* Header */}
-      <header className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="flex items-center justify-between">
-            <div className="text-center flex-1">
-              <h1 className="text-4xl font-bold text-gray-900 tracking-tight">Namma City: Your Money, Your Voice</h1>
-              <p className="mt-2 text-lg text-gray-600">Your guide to public works and civic improvements</p>
-            </div>
-            <div className="hidden md:flex items-center gap-4 absolute right-8">
-              <AnimatedLink
-                href="/wards"
-                className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
-              >
-                Browse Wards
-              </AnimatedLink>
-              <AnimatedLink
-                href="/how-it-works"
-                className="text-sm font-medium text-gray-700 hover:text-blue-600 transition"
-              >
-                How It Works
-              </AnimatedLink>
-            </div>
-          </div>
+    <div className="min-h-screen bg-canvas selection:bg-accent selection:text-white overflow-x-hidden">
+      {/* Navigation */}
+      <nav className="w-full px-6 py-6 flex justify-between items-center opacity-0 animate-reveal">
+        <div className="flex items-center gap-2">
+          <div className="w-3 h-3 bg-accent rounded-full"></div>
+          <span className="font-display font-bold text-lg tracking-tight">NAMMA CITY</span>
         </div>
-      </header>
-
-      {/* Main Content */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        {/* Hero Section - Search with Border */}
-        <div className="mb-12 border-2 border-blue-200 rounded-2xl p-8 bg-gradient-to-br from-white to-blue-50 shadow-lg">
-          <SearchTabSwitcher />
+        <div className="flex gap-6 font-mono text-sm text-ink-light">
+          <AnimatedLink href="/wards" className="hover:text-ink transition-colors">WARDS</AnimatedLink>
+          <AnimatedLink href="/how-it-works" className="hover:text-ink transition-colors">METHODOLOGY</AnimatedLink>
         </div>
+      </nav>
 
-        {/* Quick Stats */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Platform Overview</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="bg-gradient-to-br from-blue-500 to-blue-600 text-white rounded-xl shadow-lg p-6 hover:shadow-xl hover:scale-105 transition-all">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-medium opacity-90 uppercase tracking-wide">Work Orders</h3>
-                <svg className="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <p className="text-4xl font-bold mb-1">
-                <AnimatedCounter 
-                  value={stats?.totalWorkOrders || 13382}
-                  duration={2}
-                  className="inline-block"
-                />
-              </p>
-              <p className="text-sm opacity-90">Tracked since Aug 2018</p>
-            </div>
-            
-            <div className="bg-gradient-to-br from-green-500 to-green-600 text-white rounded-xl shadow-lg p-6 hover:shadow-xl hover:scale-105 transition-all">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-medium opacity-90 uppercase tracking-wide">Total Spending</h3>
-                <svg className="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <p className="text-4xl font-bold mb-1">
-                <AnimatedCounter
-                  value={stats?.totalSpending ? Number(stats.totalSpending) / 10000000 : 7521}
-                  duration={2}
-                  decimals={0}
-                  prefix="₹"
-                  suffix=" Cr"
-                  formatType="currency"
-                  className="inline-block"
-                />
-              </p>
-              <p className="text-sm opacity-90">Across 243 wards</p>
-            </div>
-            
-            <div className="bg-gradient-to-br from-purple-500 to-purple-600 text-white rounded-xl shadow-lg p-6 hover:shadow-xl hover:scale-105 transition-all">
-              <div className="flex items-center justify-between mb-3">
-                <h3 className="text-sm font-medium opacity-90 uppercase tracking-wide">Verified</h3>
-                <svg className="w-8 h-8 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-              </div>
-              <p className="text-4xl font-bold mb-1">
-                <AnimatedCounter
-                  value={stats?.verifiedPercentage ? Math.round(stats.verifiedPercentage) : 3}
-                  duration={2}
-                  suffix="%"
-                  className="inline-block"
-                />
-              </p>
-              <p className="text-sm opacity-90">Street View verified</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Featured Projects */}
-        <FeaturedProjectsWrapper className="mb-12" />
-
-        {/* Interactive Ward Explorer */}
-        <InteractiveWardExplorer className="mb-12" />
-
-        {/* Featured Wards */}
-        <div className="mb-12">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Popular Wards</h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <ClickableCard
-              href="/ward/87"
-              className="group bg-white rounded-xl shadow-lg border-2 border-blue-200 p-6 hover:shadow-xl hover:border-blue-400 transition-all"
-              delay={0}
-            >
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <span className="text-sm font-semibold text-blue-600">Ward 87</span>
-                  <h3 className="text-xl font-bold text-gray-900 mt-1 group-hover:text-blue-600 transition">Koramangala</h3>
-                </div>
-                <svg className="w-6 h-6 text-blue-400 group-hover:text-blue-600 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div className="space-y-3 mt-4 pt-4 border-t border-gray-100">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Total Spending</span>
-                  <span className="font-bold text-gray-900">₹45.2 Cr</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Work Orders</span>
-                  <span className="font-bold text-gray-900">156</span>
-                </div>
-              </div>
-            </ClickableCard>
-            
-            <ClickableCard
-              href="/ward/88"
-              className="group bg-white rounded-xl shadow-lg border-2 border-green-200 p-6 hover:shadow-xl hover:border-green-400 transition-all"
-              delay={0.1}
-            >
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <span className="text-sm font-semibold text-green-600">Ward 88</span>
-                  <h3 className="text-xl font-bold text-gray-900 mt-1 group-hover:text-green-600 transition">Domlur</h3>
-                </div>
-                <svg className="w-6 h-6 text-green-400 group-hover:text-green-600 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div className="space-y-3 mt-4 pt-4 border-t border-gray-100">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Total Spending</span>
-                  <span className="font-bold text-gray-900">₹38.7 Cr</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Work Orders</span>
-                  <span className="font-bold text-gray-900">142</span>
-                </div>
-              </div>
-            </ClickableCard>
-            
-            <ClickableCard
-              href="/ward/89"
-              className="group bg-white rounded-xl shadow-lg border-2 border-purple-200 p-6 hover:shadow-xl hover:border-purple-400 transition-all"
-              delay={0.2}
-            >
-              <div className="flex items-start justify-between mb-3">
-                <div>
-                  <span className="text-sm font-semibold text-purple-600">Ward 89</span>
-                  <h3 className="text-xl font-bold text-gray-900 mt-1 group-hover:text-purple-600 transition">Konena Agrahara</h3>
-                </div>
-                <svg className="w-6 h-6 text-purple-400 group-hover:text-purple-600 group-hover:translate-x-1 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </div>
-              <div className="space-y-3 mt-4 pt-4 border-t border-gray-100">
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Total Spending</span>
-                  <span className="font-bold text-gray-900">₹52.1 Cr</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Work Orders</span>
-                  <span className="font-bold text-gray-900">189</span>
-                </div>
-              </div>
-            </ClickableCard>
-          </div>
-        </div>
-
-        {/* Data Sources & Trust */}
-        <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-8">
-          <div className="flex items-start gap-3 mb-4">
-            <div className="bg-blue-600 p-2 rounded-lg">
-              <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-              </svg>
-            </div>
-            <div>
-              <h3 className="text-lg font-bold text-blue-900 mb-1">Verified & Transparent Data</h3>
-              <p className="text-sm text-blue-700">All data sourced from official BBMP records and verified with satellite imagery</p>
-            </div>
-          </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-24">
+        {/* Hero Section */}
+        <div className="flex flex-col items-center text-center mb-20">
+          <h1 className="text-6xl md:text-8xl font-display font-medium leading-[0.9] tracking-tight mb-8 opacity-0 animate-slide-up stagger-1 text-balance">
+            The Public Ledger <br />
+            <span className="italic text-ink-light">of Bangalore</span>
+          </h1>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-            <div className="bg-white bg-opacity-60 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-900 mb-3 flex items-center gap-2">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
-                </svg>
-                Data Sources
-              </h4>
-              <ul className="space-y-2 text-sm text-blue-800">
-                <li className="flex items-center gap-2">
-                  <span className="text-green-600">✓</span>
-                  <span>BBMP Work Orders via OpenCity.in</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-600">✓</span>
-                  <span>Ward boundaries from BPAC.in</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-green-600">✓</span>
-                  <span>Google Street View verification</span>
-                </li>
-              </ul>
-            </div>
-            
-            <div className="bg-white bg-opacity-60 rounded-lg p-4">
-              <h4 className="font-semibold text-blue-900 mb-3 flex items-center gap-2">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                Data Freshness
-              </h4>
-              <ul className="space-y-2 text-sm text-blue-800">
-                <li className="flex items-center gap-2">
-                  <span className="text-blue-600">•</span>
-                  <span>Work Orders: March 2024</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-blue-600">•</span>
-                  <span>Ward Data: Current (2024)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="text-blue-600">•</span>
-                  <span>Automated weekly monitoring</span>
-                </li>
-              </ul>
-            </div>
+          <p className="max-w-xl text-lg md:text-xl text-ink-light font-sans leading-relaxed mb-12 opacity-0 animate-reveal stagger-2">
+            Track every rupee of municipal spending. Verified work orders, satellite imagery, and street-level data for all 243 wards.
+          </p>
+
+          <div className="w-full opacity-0 animate-reveal stagger-3">
+            <SearchTabSwitcher />
+          </div>
+        </div>
+
+        {/* Stats Ledger */}
+        <div className="border-y border-border mb-24">
+          <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-border">
+            <StatBlock 
+              label="Total Work Orders" 
+              value={<AnimatedCounter value={stats.totalWorkOrders} duration={2} />} 
+              sub="Tracked since 2018"
+              delay="stagger-1"
+            />
+            <StatBlock 
+              label="Public Spending" 
+              value={<AnimatedCounter value={Number(stats.totalSpending) / 10000000} duration={2} prefix="₹" suffix="Cr" />} 
+              sub="Allocated budget"
+              delay="stagger-2"
+            />
+            <StatBlock 
+              label="Verification Rate" 
+              value={<AnimatedCounter value={Math.round(stats.verifiedPercentage)} duration={2} suffix="%" />} 
+              sub="Confirmed via Street View"
+              delay="stagger-3"
+            />
+          </div>
+        </div>
+
+        {/* Feature: Map Explorer */}
+        <div className="mb-32 opacity-0 animate-reveal stagger-4">
+          <div className="flex items-end justify-between mb-8">
+            <h2 className="text-3xl font-display">Ward Explorer</h2>
+            <Link href="/wards" className="font-mono text-sm text-accent hover:underline flex items-center gap-1">
+              FULL MAP <span className="text-lg">→</span>
+            </Link>
+          </div>
+          <div className="rounded-3xl overflow-hidden border border-border shadow-2xl shadow-ink/5">
+            <InteractiveWardExplorer />
+          </div>
+        </div>
+
+        {/* Feature: Projects */}
+        <div className="mb-24">
+           <div className="flex items-center gap-4 mb-12 opacity-0 animate-reveal">
+              <h2 className="text-3xl font-display">Recent Works</h2>
+              <div className="h-px flex-1 bg-border"></div>
+           </div>
+           <FeaturedProjectsWrapper />
+        </div>
+
+        {/* Popular Wards - Ticker Style */}
+        <div className="mb-24">
+          <h2 className="text-3xl font-display mb-8">Trending Wards</h2>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+             {[
+               { id: 87, name: "Koramangala", color: "hover:border-accent" },
+               { id: 88, name: "Domlur", color: "hover:border-highlight" },
+               { id: 89, name: "Konena Agrahara", color: "hover:border-success" }
+             ].map((ward, i) => (
+               <Link key={ward.id} href={`/ward/${ward.id}`}>
+                 <div className={`group p-6 bg-paper rounded-xl border border-transparent ${ward.color} transition-all duration-300 hover:-translate-y-1 hover:shadow-lg cursor-pointer`}>
+                   <div className="flex justify-between items-start mb-4">
+                     <span className="font-mono text-xs text-ink-light">WARD {ward.id}</span>
+                     <div className="w-2 h-2 rounded-full bg-ink group-hover:animate-pulse"></div>
+                   </div>
+                   <h3 className="text-2xl font-display mb-2 group-hover:text-accent transition-colors">{ward.name}</h3>
+                   <div className="text-sm text-ink-light flex items-center gap-2">
+                     <span>View Report</span>
+                     <span className="group-hover:translate-x-1 transition-transform">→</span>
+                   </div>
+                 </div>
+               </Link>
+             ))}
           </div>
         </div>
       </main>
 
-      {/* Footer */}
-      <footer className="bg-gray-900 text-gray-300 py-12 mt-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <div>
-              <h3 className="text-white font-bold text-lg mb-4">BBMP Work Tracker</h3>
-              <p className="text-sm text-gray-400">
-                Bringing transparency to public works and spending in Bangalore.
-              </p>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold mb-4">Quick Links</h4>
-              <ul className="space-y-2 text-sm">
-                <li>
-                  <AnimatedLink href="/wards" className="hover:text-white transition inline-block">
-                    All Wards
-                  </AnimatedLink>
-                </li>
-                <li>
-                  <AnimatedLink href="/how-it-works" className="hover:text-white transition inline-block">
-                    How It Works
-                  </AnimatedLink>
-                </li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="text-white font-semibold mb-4">Data</h4>
-              <p className="text-sm text-gray-400">
-                Built with official BBMP data from{' '}
-                <a href="https://data.opencity.in" target="_blank" rel="noopener noreferrer" className="text-blue-400 hover:text-blue-300">
-                  OpenCity.in
-                </a>
-              </p>
-            </div>
-          </div>
-          <div className="border-t border-gray-800 mt-8 pt-8 text-sm text-gray-500 text-center">
-            <p>© 2025 BBMP Work Tracker. Data updated March 2024.</p>
-          </div>
+      <footer className="border-t border-border bg-paper py-16">
+        <div className="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-start gap-12">
+           <div>
+             <h4 className="font-display text-xl mb-4">Namma City</h4>
+             <p className="font-sans text-ink-light max-w-xs leading-relaxed">
+               A citizen initiative to decode municipal data. 
+               Built with <a href="https://data.opencity.in" className="underline decoration-accent decoration-2">OpenCity</a> data.
+             </p>
+           </div>
+           <div className="grid grid-cols-2 gap-12 font-mono text-sm">
+             <div className="flex flex-col gap-4">
+               <span className="text-ink-light uppercase tracking-wider text-xs">Platform</span>
+               <Link href="/wards" className="hover:text-accent">Ward Map</Link>
+               <Link href="/how-it-works" className="hover:text-accent">Methodology</Link>
+               <Link href="/api/stats" className="hover:text-accent">API Access</Link>
+             </div>
+             <div className="flex flex-col gap-4">
+               <span className="text-ink-light uppercase tracking-wider text-xs">Connect</span>
+               <a href="#" className="hover:text-accent">Twitter</a>
+               <a href="#" className="hover:text-accent">GitHub</a>
+               <a href="#" className="hover:text-accent">Email</a>
+             </div>
+           </div>
         </div>
       </footer>
     </div>

@@ -1,32 +1,33 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Fraunces, Hanken_Grotesk, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const fraunces = Fraunces({
+  variable: "--font-display",
+  subsets: ["latin"],
+  axes: ["SOFT", "WONK", "opsz"], // Enable soft and wonky axes for character
+});
+
+const hankenGrotesk = Hanken_Grotesk({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const jetbrainsMono = JetBrains_Mono({
+  variable: "--font-mono",
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "BBMP Work Tracker - Bangalore Municipal Spending Transparency",
-  description: "Track BBMP work orders and municipal spending across all 243 wards in Bangalore. See where your tax money goes with verified data from OpenCity, satellite imagery, and Google Street View.",
-  keywords: "BBMP, Bangalore, municipal spending, work orders, transparency, civic tech, ward spending, tax money",
+  title: "Namma City | BBMP Work Tracker",
+  description: "Track BBMP work orders and municipal spending across all 243 wards in Bangalore. Verified data from OpenCity and Google Street View.",
+  keywords: "BBMP, Bangalore, municipal spending, work orders, transparency, civic tech, ward spending",
   authors: [{ name: "BBMP Work Tracker Team" }],
   openGraph: {
-    title: "BBMP Work Tracker - Bangalore Municipal Spending Transparency",
+    title: "Namma City - Your Money, Your Voice",
     description: "Track BBMP work orders and municipal spending across all 243 wards in Bangalore.",
     type: "website",
     locale: "en_IN",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "BBMP Work Tracker - Bangalore Municipal Spending Transparency",
-    description: "Track BBMP work orders and municipal spending across all 243 wards in Bangalore.",
   },
 };
 
@@ -38,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased font-sans`}
+        className={`${fraunces.variable} ${hankenGrotesk.variable} ${jetbrainsMono.variable} antialiased font-sans bg-canvas text-ink selection:bg-accent selection:text-white`}
       >
         {children}
       </body>
