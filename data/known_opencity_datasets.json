@@ -1,6 +1,65 @@
 {
   "note": "This file tracks known OpenCity datasets to detect new updates",
   "last_check": "2025-01-07",
-  "datasets": {}
+  "datasets": {},
+  "d8e24661-d5a3-4bd3-8e42-05aa7444e0ab": {
+    "name": "Bengaluru Tree Census Data",
+    "modified": "2025-07-16T10:59:08.689080"
+  },
+  "9db1f0a5-42fe-49fc-a057-f4715916b65e": {
+    "name": "BBMP Work Orders and Payments 2024-25",
+    "modified": "2025-07-14T06:07:55.500205"
+  },
+  "1020e1d1-9edc-43e6-861a-e840010a6898": {
+    "name": "BBMP Guidelines to PGs",
+    "modified": "2024-10-14T07:59:56.182052"
+  },
+  "9a9cdcf2-97ae-4fd0-85a3-dd4ee19b1653": {
+    "name": "BBMP Work Orders (2023-24)",
+    "modified": "2024-05-29T10:16:55.519548"
+  },
+  "3066b03b-0809-4550-9b04-01bd4824bc1f": {
+    "name": "BBMP Roads Projects",
+    "modified": "2023-10-18T10:06:32.785759"
+  },
+  "29c7ff1c-b4c7-4ace-b0be-b44c212699a5": {
+    "name": "BBMP Name and Signboards Standards",
+    "modified": "2023-10-17T04:23:32.722677"
+  },
+  "1ad596b8-9b0c-459c-a18b-b3a68ec3e58c": {
+    "name": "BBMP Orders on Waste Collection from Empty Sites - 2015",
+    "modified": "2023-10-16T06:58:56.491657"
+  },
+  "8fdf3f1d-b4a6-4888-a8f3-1b7987c40844": {
+    "name": "BBMP Orders on Building Bye-law Violations",
+    "modified": "2023-10-16T06:16:03.726280"
+  },
+  "ba128556-e334-47de-a3d8-dd53456cb967": {
+    "name": "High Court Order 3676 on Commercial Activity in Residential Areas",
+    "modified": "2023-10-11T09:38:22.903182"
+  },
+  "ca996f9b-d906-456c-a6f8-b617b808598f": {
+    "name": "BBMP Work Orders (2022-23)",
+    "modified": "2023-07-06T06:49:04.342145"
+  },
+  "1eedf380-922b-4180-9c74-df335d3b48d9": {
+    "name": "BBMP Work Orders Categorised (2018-2023)",
+    "modified": "2023-05-24T08:47:08.496237"
+  },
+  "ad1b647d-31d6-4cc0-9c00-117aac474ccf": {
+    "name": "Amrutha Nagarothana Scheme Package for Bengaluru",
+    "modified": "2023-04-04T05:20:28.200335"
+  },
+  "0092037d-3d87-476e-b27c-ad1a6be60cd8": {
+    "name": "BBMP Work Orders by Ward (2013-2022)",
+    "modified": "2022-10-13T10:26:24.663825"
+  },
+  "7d986972-a5c4-4306-9537-b994c3c90ef0": {
+    "name": "BBMP Work Orders and Bill Payment",
+    "modified": "2022-09-20T09:35:08.606608"
+  },
+  "d998a2f6-7a5c-46a2-b568-a7a3555132d2": {
+    "name": "Bellandur Lake Reports - BBMP",
+    "modified": "2022-04-25T10:48:05.908003"
+  }
 }
-
